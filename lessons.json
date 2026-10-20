@@ -1,0 +1,137 @@
+{
+  "program": "Scripture Recall",
+  "prayerVersion": "v1",
+  "lessons": [
+    {
+      "id": "SR_001",
+      "number": 1,
+      "title": "Quick to Listen",
+      "passage": "James 1:19",
+      "translation": "KJV",
+      "theme": "Patience in communication and conflict",
+      "script": "scripts/SR_001_James_1_19_script.md",
+      "audio": null,
+      "verses": [
+        {
+          "ref": "James 1:19",
+          "text": "Wherefore, my beloved brethren, let every man be swift to hear, slow to speak, slow to wrath:",
+          "translation": "KJV"
+        }
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "SR_002",
+      "number": 2,
+      "title": "Asking God for Wisdom",
+      "passage": "James 1:5",
+      "translation": "KJV",
+      "theme": "Decision-making and humility",
+      "script": "scripts/SR_002_James_1_5_script.md",
+      "audio": null,
+      "verses": [
+        {
+          "ref": "James 1:5",
+          "text": "If any of you lack wisdom, let him ask of God, that giveth to all men liberally, and upbraideth not; and it shall be given him.",
+          "translation": "KJV"
+        }
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "SR_003",
+      "number": 3,
+      "title": "Doing the Word",
+      "passage": "James 1:22",
+      "translation": "KJV",
+      "theme": "Putting learning into action",
+      "script": "scripts/SR_003_James_1_22_script.md",
+      "audio": null,
+      "verses": [
+        {
+          "ref": "James 1:22",
+          "text": "But be ye doers of the word, and not hearers only, deceiving your own selves.",
+          "translation": "KJV"
+        }
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "SR_004",
+      "number": 4,
+      "title": "Trials and Perseverance",
+      "passage": "James 1:2-4",
+      "translation": "KJV",
+      "theme": "Responding faithfully to difficulty",
+      "script": "scripts/SR_004_James_1_2_4_script.md",
+      "audio": null,
+      "verses": [
+        {
+          "ref": "James 1:2-4",
+          "text": "My brethren, count it all joy when ye fall into divers temptations; Knowing this, that the trying of your faith worketh patience. But let patience have her perfect work, that ye may be perfect and entire, wanting nothing.",
+          "translation": "KJV"
+        }
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "SR_005",
+      "number": 5,
+      "title": "The Tongue",
+      "passage": "James 3:5-10",
+      "translation": "KJV",
+      "theme": "Influence of words, gossip, criticism",
+      "script": "scripts/SR_005_James_3_5_10_script.md",
+      "audio": null,
+      "verses": [],
+      "status": "planned"
+    },
+    {
+      "id": "SR_006",
+      "number": 6,
+      "title": "Humility",
+      "passage": "James 4:6-10",
+      "translation": "KJV",
+      "theme": "Pride, repentance, dependence on God",
+      "script": "scripts/SR_006_James_4_6_10_script.md",
+      "audio": null,
+      "verses": [],
+      "status": "planned"
+    },
+    {
+      "id": "SR_007",
+      "number": 7,
+      "title": "Prayer",
+      "passage": "James 5:13-16",
+      "translation": "KJV",
+      "theme": "Praying for others and seeking support",
+      "script": "scripts/SR_007_James_5_13_16_script.md",
+      "audio": null,
+      "verses": [],
+      "status": "planned"
+    },
+    {
+      "id": "SR_008",
+      "number": 8,
+      "title": "Review of James",
+      "passage": "James (review)",
+      "translation": "KJV",
+      "theme": "Reference recall and real-life scenarios",
+      "script": "scripts/SR_008_James_review_script.md",
+      "audio": null,
+      "verses": [],
+      "status": "planned"
+    }
+  ],
+  "foundationPrayer": {
+    "version": "v1",
+    "lines": [
+      "Father, give me wisdom today.",
+      "Teach me to listen before I speak.",
+      "Make my words patient, truthful, and kind.",
+      "Help me trust You and obey what I learn.",
+      "In Jesus' name, amen."
+    ]
+  },
+  "reviewScheduleDays": [0, 1, 3, 7, 14, 30, 60]
+}
