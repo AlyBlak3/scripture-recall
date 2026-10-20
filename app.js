@@ -18,7 +18,7 @@ const defaultState = () => ({
   verses: {},        // ref -> { ref, text, translation, step, status, lastReviewed, nextReview }
   prayer: [],        // { id, person, request, dateAdded, status, latestUpdate, includeNext }
   completed: {},     // lessonId -> ISO date of last completion
-  settings: { voiceURI: '', rate: 0.95, driving: false, showText: true },
+  settings: { voiceURI: '', rate: 0.95, driving: false, showText: true, forceSpeech: false },
 });
 
 let state = load();
@@ -175,17 +175,53 @@ const synth = window.speechSynthesis;
 const speechSupported = !!synth && typeof SpeechSynthesisUtterance !== 'undefined';
 let voices = [];
 
-const MALE_HINTS = ['aaron', 'alex', 'fred', 'daniel', 'tom', 'reed', 'rocko',
-  'eddy', 'arthur', 'rishi', 'guy', 'davis', 'brian', 'male'];
+/* macOS and iOS expose novelty and first-generation voices to the browser.
+   Defaulting to one of these is what makes the result sound robotic, so they
+   are never auto-picked — only chosen deliberately in Settings. */
+const JUNK_VOICE = [
+  'albert', 'bad news', 'bahh', 'bells', 'boing', 'bubbles', 'cellos',
+  'good news', 'jester', 'organ', 'superstar', 'trinoids', 'whisper',
+  'wobble', 'zarvox', 'fred', 'junior', 'ralph', 'kathy', 'grandma',
+  'grandpa', 'deranged', 'hysterical', 'princess', 'bruce', 'agnes',
+  'victoria', 'vicki', 'rishi', 'moira', 'tessa', 'karen', 'daniel',
+];
+
+/* Best-first, matching the master plan's voice direction: a warm American
+   male narrator. Enhanced / Premium downloads outrank everything. */
+const PREFERRED_VOICE = ['evan', 'nathan', 'tom', 'alex', 'aaron', 'reed', 'rocko', 'eddy'];
+
+function isJunkVoice(name) {
+  const n = String(name).toLowerCase();
+  return JUNK_VOICE.some(j => n === j || n.startsWith(j + ' ') || n.startsWith(j + '('));
+}
+
+/* Higher is better. Used to sort the Settings list so good voices surface. */
+function voiceScore(v) {
+  const n = v.name.toLowerCase();
+  let score = 0;
+  if (/enhanced|premium/.test(n)) score += 100;
+  if (/siri/.test(n)) score += 60;
+  if (/en[-_]US/i.test(v.lang)) score += 25;
+  const rank = PREFERRED_VOICE.findIndex(w => n.startsWith(w));
+  if (rank >= 0) score += 40 - rank * 2;
+  if (v.localService) score += 5;
+  if (isJunkVoice(v.name)) score -= 200;
+  return score;
+}
+
+function pickBestVoice() {
+  const ranked = voices.slice().sort((a, b) => voiceScore(b) - voiceScore(a));
+  return ranked[0] || null;
+}
 
 function loadVoices() {
   if (!speechSupported) return;
   voices = synth.getVoices().filter(v => /^en/i.test(v.lang));
-  if (!state.settings.voiceURI && voices.length) {
-    const male = voices.find(v => MALE_HINTS.some(h => v.name.toLowerCase().includes(h)));
-    const us = voices.find(v => /en[-_]US/i.test(v.lang));
-    state.settings.voiceURI = (male || us || voices[0]).voiceURI;
-    save();
+  voices.sort((a, b) => voiceScore(b) - voiceScore(a));
+  const chosen = voices.find(v => v.voiceURI === state.settings.voiceURI);
+  if ((!chosen || isJunkVoice(chosen.name)) && voices.length) {
+    const best = pickBestVoice();
+    if (best) { state.settings.voiceURI = best.voiceURI; save(); }
   }
   renderVoicePicker();
 }
@@ -241,6 +277,9 @@ const player = {
   silenceLeft: 0,
   wakeLock: null,
   onFinish: null,
+  mode: 'speech',     // 'speech' = device reads the script; 'audio' = rendered MP3
+  audioEl: null,
+  audioFailed: false,
 };
 
 async function requestWakeLock() {
@@ -258,13 +297,59 @@ function releaseWakeLock() {
 
 function startLesson(lesson, segments, onFinish) {
   stopPlayback();
+  teardownAudio();
   player.lesson = lesson;
+  player.audioFailed = false;
+  player.mode = (lesson && lesson.audio && !state.settings.forceSpeech) ? 'audio' : 'speech';
   player.segments = segments.filter(s => s.type !== 'section');
   player.sectioned = segments;
   player.idx = 0;
   player.chunkIdx = 0;
   player.onFinish = onFinish || null;
+  if (player.mode === 'audio') setupAudio(lesson);
   renderPlayer();
+}
+
+/* ---------- rendered-MP3 playback ---------- */
+
+function teardownAudio() {
+  if (player.audioEl) {
+    player.audioEl.pause();
+    player.audioEl.removeAttribute('src');
+    player.audioEl.load();
+    player.audioEl = null;
+  }
+}
+
+function setupAudio(lesson) {
+  const a = new Audio(lesson.audio);
+  a.preload = 'metadata';
+  let last = 0;
+  a.addEventListener('timeupdate', () => {
+    const now = Date.now();
+    if (now - last > 500) { last = now; renderPlayer(); }
+  });
+  a.addEventListener('loadedmetadata', renderPlayer);
+  a.addEventListener('ended', () => {
+    player.playing = false;
+    releaseWakeLock();
+    renderPlayer();
+    if (player.onFinish) player.onFinish();
+  });
+  a.addEventListener('error', () => {
+    // Missing or unplayable file: fall back to having the device read the script.
+    player.audioFailed = true;
+    player.mode = 'speech';
+    player.audioEl = null;
+    renderPlayer();
+  });
+  player.audioEl = a;
+}
+
+function fmtTime(sec) {
+  if (!isFinite(sec) || sec < 0) sec = 0;
+  const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+  return m + ':' + (s < 10 ? '0' : '') + s;
 }
 
 function playPause() {
@@ -273,6 +358,12 @@ function playPause() {
 }
 
 function resumePlayback() {
+  if (player.mode === 'audio' && player.audioEl) {
+    player.playing = true;
+    player.audioEl.play().catch(() => { player.playing = false; renderPlayer(); });
+    renderPlayer();
+    return;
+  }
   if (!player.segments.length) return;
   player.playing = true;
   requestWakeLock();
@@ -282,6 +373,12 @@ function resumePlayback() {
 
 function pausePlayback() {
   player.playing = false;
+  if (player.mode === 'audio') {
+    if (player.audioEl) player.audioEl.pause();
+    releaseWakeLock();
+    renderPlayer();
+    return;
+  }
   if (synth) synth.cancel();
   clearTimeout(player.timer);
   const seg = player.segments[player.idx];
@@ -294,6 +391,7 @@ function pausePlayback() {
 
 function stopPlayback() {
   player.playing = false;
+  if (player.audioEl) player.audioEl.pause();
   if (synth) synth.cancel();
   clearTimeout(player.timer);
   player.silenceLeft = 0;
@@ -354,7 +452,12 @@ function speakFrom(i) {
   u.pitch = 0.95;
 
   let advanced = false;
-  const go = () => { if (!advanced) { advanced = true; speakFrom(i + 1); } };
+  const gap = seg.type === 'scripture' ? 320 : 170; // a breath, not a butt-joint
+  const go = () => {
+    if (advanced) return;
+    advanced = true;
+    player.timer = setTimeout(() => speakFrom(i + 1), gap);
+  };
   u.onend = go;
   u.onerror = go;
 
@@ -379,6 +482,11 @@ function nextSegment() {
 }
 
 function skip(dir) {
+  if (player.mode === 'audio' && player.audioEl) {
+    player.audioEl.currentTime = Math.max(0, player.audioEl.currentTime + dir * 15);
+    renderPlayer();
+    return;
+  }
   const wasPlaying = player.playing;
   stopPlayback();
   player.chunkIdx = 0;
@@ -568,22 +676,8 @@ function startReview() {
 
 function renderPlayer() {
   if (view !== 'player') return;
-  const seg = player.segments[player.idx];
-  const total = player.segments.length;
-  const pct = total ? Math.round((player.idx / total) * 100) : 0;
   const l = player.lesson || {};
-
-  let body;
-  if (!seg) {
-    body = '<p class="now-text muted">Lesson complete.</p>';
-  } else if (seg.type === 'silence') {
-    body = '<p class="now-text is-silence"><span class="silence-dot"></span>' +
-      'Your turn &mdash; <span id="silence-count">' + Math.round(seg.ms / 1000) + ' seconds</span></p>';
-  } else {
-    const t = segmentText(seg);
-    body = '<p class="now-text' + (seg.type === 'scripture' ? ' is-scripture' : '') + '">' +
-      (state.settings.showText ? esc(t) : '&nbsp;') + '</p>';
-  }
+  const isAudio = player.mode === 'audio' && player.audioEl;
 
   let h = '';
   h += '<div class="row" style="margin:18px 0 12px">' +
@@ -591,35 +685,75 @@ function renderPlayer() {
     '<span class="muted small" style="margin-left:auto">' + esc(l.title || '') +
     ' &middot; ' + esc(l.passage || '') + '</span></div>';
 
-  if (!speechSupported) {
+  if (player.audioFailed) {
+    h += '<div class="notice">The recording for this lesson could not be loaded, so the ' +
+      'device will read the script instead.</div>';
+  } else if (!isAudio && !speechSupported) {
     h += '<div class="notice">This browser has no built-in speech. The lesson text will advance ' +
       'on a timer so you can still read along. Safari or Chrome will read it aloud.</div>';
   }
 
   h += '<div class="card">';
-  h += '<div class="now-section">' + esc(seg ? seg.section : 'Finished') + '</div>';
-  h += body;
-  h += '<div class="progress"><i style="width:' + pct + '%"></i></div>';
-  h += '<div class="small muted">Step ' + Math.min(player.idx + 1, total) + ' of ' + total + '</div>';
+
+  if (isAudio) {
+    const a = player.audioEl;
+    const dur = a.duration || 0;
+    const pct = dur ? (a.currentTime / dur) * 100 : 0;
+    h += '<div class="now-section">Recording</div>';
+    h += '<p class="now-text">' + esc(l.title || 'Lesson') + '</p>';
+    h += '<div class="progress"><i style="width:' + pct + '%"></i></div>';
+    h += '<div class="small muted">' + fmtTime(a.currentTime) + ' / ' +
+      (dur ? fmtTime(dur) : '--:--') + '</div>';
+  } else {
+    const seg = player.segments[player.idx];
+    const total = player.segments.length;
+    const pct = total ? Math.round((player.idx / total) * 100) : 0;
+    let body;
+    if (!seg) {
+      body = '<p class="now-text muted">Lesson complete.</p>';
+    } else if (seg.type === 'silence') {
+      body = '<p class="now-text is-silence"><span class="silence-dot"></span>' +
+        'Your turn &mdash; <span id="silence-count">' + Math.round(seg.ms / 1000) + ' seconds</span></p>';
+    } else {
+      const t = segmentText(seg);
+      body = '<p class="now-text' + (seg.type === 'scripture' ? ' is-scripture' : '') + '">' +
+        (state.settings.showText ? esc(t) : '&nbsp;') + '</p>';
+    }
+    h += '<div class="now-section">' + esc(seg ? seg.section : 'Finished') + '</div>';
+    h += body;
+    h += '<div class="progress"><i style="width:' + pct + '%"></i></div>';
+    h += '<div class="small muted">Step ' + Math.min(player.idx + 1, total) + ' of ' + total + '</div>';
+  }
+
   h += '<div class="controls">' +
     '<button class="ctl" data-skip="-1" aria-label="Back">&#9194;</button>' +
     '<button class="ctl play" data-playpause aria-label="Play or pause">' +
     (player.playing ? '&#10073;&#10073;' : '&#9654;') + '</button>' +
     '<button class="ctl" data-skip="1" aria-label="Forward">&#9193;</button>' +
-    '</div>';
-  h += '</div>';
+    '</div></div>';
 
   h += '<div class="row small">' +
     '<button class="btn ghost small" data-driving>' +
-    (state.settings.driving ? 'Normal size' : 'Big controls') + '</button>' +
-    '<button class="btn ghost small" data-showtext>' +
-    (state.settings.showText ? 'Hide text' : 'Show text') + '</button>' +
-    '<button class="btn ghost small" data-finish>Mark finished</button>' +
-    '</div>';
+    (state.settings.driving ? 'Normal size' : 'Big controls') + '</button>';
+  if (!isAudio) {
+    h += '<button class="btn ghost small" data-showtext>' +
+      (state.settings.showText ? 'Hide text' : 'Show text') + '</button>';
+  }
+  if (l.audio && !player.audioFailed) {
+    h += '<button class="btn ghost small" data-togglemode>' +
+      (isAudio ? 'Read it live instead' : 'Play the recording') + '</button>';
+  }
+  h += '<button class="btn ghost small" data-finish>Mark finished</button></div>';
 
-  h += '<p class="small muted" style="margin-top:16px">Speech stops if the screen locks or you ' +
-    'switch apps &mdash; that is a phone-browser limit, not a bug. Keep this page open while listening. ' +
-    'For true pocket-and-drive listening, add an MP3 for the lesson (see the README).</p>';
+  if (isAudio) {
+    h += '<p class="small muted" style="margin-top:16px">This is a recorded file, so it keeps ' +
+      'playing with the screen locked and the phone in your pocket. The prayer list is not ' +
+      'recorded into it &mdash; open the Prayer tab to pray through the current list.</p>';
+  } else {
+    h += '<p class="small muted" style="margin-top:16px">Speech stops if the screen locks or you ' +
+      'switch apps &mdash; that is a phone-browser limit, not a bug. Keep this page open while ' +
+      'listening, or render an MP3 for this lesson (see the README).</p>';
+  }
 
   el('view').innerHTML = h;
   el('view').querySelector('[data-playpause]').onclick = playPause;
@@ -629,8 +763,15 @@ function renderPlayer() {
   el('view').querySelector('[data-driving]').onclick = () => {
     state.settings.driving = !state.settings.driving; save(); applyDriving(); renderPlayer();
   };
-  el('view').querySelector('[data-showtext]').onclick = () => {
+  const st = el('view').querySelector('[data-showtext]');
+  if (st) st.onclick = () => {
     state.settings.showText = !state.settings.showText; save(); renderPlayer();
+  };
+  const tm = el('view').querySelector('[data-togglemode]');
+  if (tm) tm.onclick = () => {
+    state.settings.forceSpeech = !state.settings.forceSpeech;
+    save();
+    openLesson(player.lesson.id);
   };
   el('view').querySelector('[data-finish]').onclick = () => {
     stopPlayback();
@@ -865,10 +1006,15 @@ function renderSettings() {
   if (!speechSupported) {
     h += '<p class="muted">This browser cannot speak. Try Safari or Chrome.</p>';
   } else {
+    h += '<div class="notice" id="voice-warning"></div>';
     h += '<label class="field"><span>Narrator voice</span><select id="voice-select"></select></label>';
-    h += '<p class="small muted">On an iPhone, Settings &rsaquo; Accessibility &rsaquo; Spoken Content ' +
-      '&rsaquo; Voices lets you download the higher-quality voices. They show up in this list and ' +
-      'sound far better than the default.</p>';
+    h += '<p class="small muted"><strong>To get a genuinely human voice (free, a few minutes):</strong><br>' +
+      '<b>iPhone or iPad:</b> Settings &rsaquo; Accessibility &rsaquo; Spoken Content &rsaquo; Voices ' +
+      '&rsaquo; English &mdash; download one marked <i>Enhanced</i> or <i>Premium</i>. Evan, Nathan ' +
+      'and Tom are good male narrators.<br>' +
+      '<b>Mac:</b> System Settings &rsaquo; Accessibility &rsaquo; Spoken Content &rsaquo; ' +
+      'System Voice &rsaquo; Manage Voices &mdash; same idea.<br>' +
+      'Reload this page afterwards and the new voice appears in the list above.</p>';
     h += '<label class="field"><span>Speed &mdash; <b id="rate-val">' +
       (+state.settings.rate).toFixed(2) + '</b></span>' +
       '<input type="range" id="rate" min="0.7" max="1.3" step="0.05" value="' +
@@ -929,11 +1075,30 @@ function renderSettings() {
 function renderVoicePicker() {
   const sel = document.getElementById('voice-select');
   if (!sel) return;
+  const label = v => {
+    const n = v.name.toLowerCase();
+    if (/enhanced|premium/.test(n)) return ' — high quality';
+    if (/siri/.test(n)) return ' — Siri';
+    if (isJunkVoice(v.name)) return ' — novelty, sounds robotic';
+    return '';
+  };
   sel.innerHTML = voices.map(v =>
     '<option value="' + esc(v.voiceURI) + '"' +
     (v.voiceURI === state.settings.voiceURI ? ' selected' : '') + '>' +
-    esc(v.name) + ' (' + esc(v.lang) + ')</option>').join('');
+    esc(v.name) + ' (' + esc(v.lang) + ')' + esc(label(v)) + '</option>').join('');
   sel.onchange = () => { state.settings.voiceURI = sel.value; save(); };
+
+  const warn = document.getElementById('voice-warning');
+  if (warn) {
+    const best = pickBestVoice();
+    const hasGood = voices.some(v => /enhanced|premium/i.test(v.name));
+    warn.innerHTML = hasGood
+      ? '<strong>Good.</strong> A high-quality voice is installed on this device.'
+      : '<strong>Only the basic voices are installed on this device.</strong> That is why it ' +
+        'sounds robotic. Downloading an enhanced voice is free and makes the single biggest ' +
+        'difference &mdash; see the steps below. Currently using ' +
+        esc(best ? best.name : 'the system default') + '.';
+  }
 }
 
 /* ============================== go ============================== */

@@ -10,7 +10,7 @@
       "translation": "KJV",
       "theme": "Patience in communication and conflict",
       "script": "scripts/SR_001_James_1_19_script.md",
-      "audio": null,
+      "audio": "audio/SR_001_James_1_19.mp3",
       "verses": [
         {
           "ref": "James 1:19",
@@ -18,7 +18,8 @@
           "translation": "KJV"
         }
       ],
-      "status": "ready"
+      "status": "ready",
+      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
     },
     {
       "id": "SR_002",
@@ -133,5 +134,13 @@
       "In Jesus' name, amen."
     ]
   },
-  "reviewScheduleDays": [0, 1, 3, 7, 14, 30, 60]
+  "reviewScheduleDays": [
+    0,
+    1,
+    3,
+    7,
+    14,
+    30,
+    60
+  ]
 }

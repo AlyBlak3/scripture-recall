@@ -70,19 +70,74 @@ must be the exact verified text.
 - **Driving safety.** One big button. Nothing to read, type, or navigate. Silences are
   "answer out loud or in your head," never "close your eyes."
 
-## The one real limitation
+## Making it sound human
+
+This is the part that decides whether anyone actually listens, so it is worth the
+twenty minutes.
+
+### 1. Download a real voice (free, biggest single improvement)
+
+Out of the box, Apple devices only have the *compact* voices — Fred, Albert, and the
+novelty ones. They sound like a 1990s answering machine. The good voices are a free
+download that most people never find:
+
+- **iPhone / iPad:** Settings › Accessibility › Spoken Content › Voices › English →
+  pick one marked **Enhanced** or **Premium**. Evan, Nathan and Tom are good male
+  narrators and match the master plan's voice direction.
+- **Mac:** System Settings › Accessibility › Spoken Content › System Voice →
+  **Manage Voices** → same thing.
+
+The app refuses to auto-select a novelty voice, ranks Enhanced/Premium voices first,
+and tells you in Settings whether a good one is installed yet.
+
+### 2. Render lessons to MP3
+
+`tools/build_audio.py` turns a lesson script into a finished MP3 using the Mac's own
+speech engine. It is free, runs offline, and the `[PAUSE: Ns]` markers become real
+silence in the file:
+
+```sh
+python3 tools/build_audio.py --list-voices           # see what you have, and what is junk
+python3 tools/build_audio.py scripts/SR_001_James_1_19_script.md
+python3 tools/build_audio.py scripts/SR_001_James_1_19_script.md --voice "Tom (Enhanced)"
+```
+
+Then set that lesson's `"audio"` field in `lessons.json` to the file it wrote. Lesson 001
+is already rendered and wired up, at 14.7 minutes.
+
+Scripture is rendered slower than teaching, with a longer breath after it, which is most
+of what makes the difference between "reading" and "narrating."
+
+### 3. Why this instead of Higgsfield
+
+Higgsfield and similar services do have more natural voices, but they charge per
+generation. The master plan already records what happened on the first attempt: segment
+limits, credit limits, and no complete episode delivered. That does not survive 100+
+lessons, and it means sending prayer requests to someone else's server.
+
+If you want to go further than the Apple voices later, **Kokoro** (named in the master
+plan) runs locally and sounds genuinely good. It needs Python 3.10+ and PyTorch — this
+Mac has Python 3.9 and no torch, so it is a real install, not a five-minute job. The
+lesson scripts would not change; only `build_audio.py` would.
+
+## Why a recording still matters
 
 **Phone browsers stop speaking when the screen locks or you switch apps.** That is an
-iOS/Android restriction on web speech, not a bug we can fix. For listening with the phone
-in a pocket, you still want a real audio file.
+iOS/Android restriction on web speech, not a bug we can fix. So for listening with the
+phone in a pocket or on a commute, use a rendered MP3 — it plays locked, in the
+background, like any podcast.
 
-The app supports that: drop an MP3 in `audio/` and point the lesson's `"audio"` field at
-it. (Player support for the MP3 path is the next thing to build — the field is read but
-not yet used.) Those MP3s can be generated later from the same scripts with a local
-text-to-speech tool, exactly as the master plan describes — the scripts never change.
+When a lesson has an `audio` file the app plays that by default, with a "Read it live
+instead" button to go back to the interactive per-segment version. Live mode is better at
+a desk, because it shows each line and injects your current prayer list; the recording is
+better in a car.
 
-For now: keep the page open, phone on the dash or in a cupholder, screen awake. The app
-asks for a screen wake-lock where the browser allows it.
+The prayer list is deliberately **not** baked into the MP3 — it changes, and it should
+never be written into a file that might get shared.
+
+> **Repo size:** MP3s are about 10 MB per lesson. A handful is fine; a hundred is a
+> gigabyte and will outgrow GitHub Pages. Long term, keep audio out of git and host it
+> somewhere else, or keep only the current lessons committed.
 
 ## Scripture accuracy
 
@@ -116,6 +171,7 @@ app.css             styles
 app.js              player, parser, scheduler, prayer register
 lessons.json        the lesson index and the foundation prayer
 scripts/            lesson scripts in Markdown — this is where writing happens
-audio/              optional MP3s, for background listening later
+audio/              rendered MP3s, for background and locked-screen listening
+tools/build_audio.py  renders a lesson script to MP3 with real silences, offline
 Scripture_Recall_Audio_Bible_System.md    the master plan
 ```
