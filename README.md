@@ -102,8 +102,16 @@ python3 tools/build_audio.py scripts/SR_001_James_1_19_script.md
 python3 tools/build_audio.py scripts/SR_001_James_1_19_script.md --voice "Tom (Enhanced)"
 ```
 
-Then set that lesson's `"audio"` field in `lessons.json` to the file it wrote. Lesson 001
-is already rendered and wired up, at 14.7 minutes.
+Then publish the file and point the lesson at it. The `"audio"` field is a bare file
+name, not a path: the app looks for it on the release named by `audioBase` in
+`lessons.json`, and falls back to a local `audio/` folder when it is not uploaded yet, so
+a lesson you just rendered plays immediately on this Mac.
+
+```sh
+gh release upload audio-v1 audio/SR_002_James_1_5.mp3
+```
+
+All eight lessons of James are written, verified, and rendered.
 
 Scripture is rendered slower than teaching, with a longer breath after it, which is most
 of what makes the difference between "reading" and "narrating."
@@ -135,13 +143,30 @@ better in a car.
 The prayer list is deliberately **not** baked into the MP3 — it changes, and it should
 never be written into a file that might get shared.
 
-> **Repo size:** MP3s are about 10 MB per lesson. A handful is fine; a hundred is a
-> gigabyte and will outgrow GitHub Pages. Long term, keep audio out of git and host it
-> somewhere else, or keep only the current lessons committed.
+> **Where the audio lives.** MP3s are about 10 MB each, so they are deliberately *not*
+> committed — `audio/*.mp3` is in `.gitignore`. They are uploaded to the `audio-v1`
+> GitHub release and served from there. That keeps the repository small however many
+> lessons exist, and leaves Pages serving only the app. `audioBase` in `lessons.json`
+> points at the release; change it and every lesson follows.
+>
+> One leftover: lesson 001's MP3 was committed before this arrangement, so it is still in
+> the git history and adds about 10 MB to a fresh clone. Clearing that needs a history
+> rewrite, which has not been done.
 
 ## Scripture accuracy
 
-James 1 was verified against bible-api.com's King James Version (public domain) on
+Every quoted line in every script is checked mechanically rather than by eye:
+
+```sh
+python3 tools/verify_scripture.py
+```
+
+That pulls the KJV from bible-api.com and asserts that every line beginning with `>`
+appears verbatim in the text — 177 quoted lines across the eight lessons, including the
+phrase-practice fragments, which is where a dropped comma would otherwise hide. It exits
+nonzero on a mismatch, so it can gate a commit. Run it before rendering audio.
+
+James was verified against bible-api.com's King James Version (public domain) on
 2026-10-19. KJV is used because it is public domain — safe to quote in a public repo and
 in recordings with no permissions to clear. The World English Bible is a public-domain
 modern-English alternative if the old wording proves hard to memorize; `translation` is a
@@ -173,5 +198,6 @@ lessons.json        the lesson index and the foundation prayer
 scripts/            lesson scripts in Markdown — this is where writing happens
 audio/              rendered MP3s, for background and locked-screen listening
 tools/build_audio.py  renders a lesson script to MP3 with real silences, offline
+tools/verify_scripture.py  checks every quoted line in every script against the KJV
 Scripture_Recall_Audio_Bible_System.md    the master plan
 ```

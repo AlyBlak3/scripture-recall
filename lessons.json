@@ -1,6 +1,8 @@
 {
   "program": "Scripture Recall",
   "prayerVersion": "v1",
+  "audioBase": "https://github.com/AlyBlak3/scripture-recall/releases/download/audio-v1/",
+  "audioNote": "MP3s are ~10 MB each, so they are published as GitHub release assets instead of committed to the repo. The app falls back to a local audio/ folder when a file is not on the release yet.",
   "lessons": [
     {
       "id": "SR_001",
@@ -10,7 +12,7 @@
       "translation": "KJV",
       "theme": "Patience in communication and conflict",
       "script": "scripts/SR_001_James_1_19_script.md",
-      "audio": "audio/SR_001_James_1_19.mp3",
+      "audio": "SR_001_James_1_19.mp3",
       "verses": [
         {
           "ref": "James 1:19",
@@ -29,7 +31,7 @@
       "translation": "KJV",
       "theme": "Decision-making and humility",
       "script": "scripts/SR_002_James_1_5_script.md",
-      "audio": null,
+      "audio": "SR_002_James_1_5.mp3",
       "verses": [
         {
           "ref": "James 1:5",
@@ -37,7 +39,8 @@
           "translation": "KJV"
         }
       ],
-      "status": "planned"
+      "status": "ready",
+      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
     },
     {
       "id": "SR_003",
@@ -47,7 +50,7 @@
       "translation": "KJV",
       "theme": "Putting learning into action",
       "script": "scripts/SR_003_James_1_22_script.md",
-      "audio": null,
+      "audio": "SR_003_James_1_22.mp3",
       "verses": [
         {
           "ref": "James 1:22",
@@ -55,7 +58,8 @@
           "translation": "KJV"
         }
       ],
-      "status": "planned"
+      "status": "ready",
+      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
     },
     {
       "id": "SR_004",
@@ -65,7 +69,7 @@
       "translation": "KJV",
       "theme": "Responding faithfully to difficulty",
       "script": "scripts/SR_004_James_1_2_4_script.md",
-      "audio": null,
+      "audio": "SR_004_James_1_2_4.mp3",
       "verses": [
         {
           "ref": "James 1:2-4",
@@ -73,7 +77,8 @@
           "translation": "KJV"
         }
       ],
-      "status": "planned"
+      "status": "ready",
+      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
     },
     {
       "id": "SR_005",
@@ -83,9 +88,16 @@
       "translation": "KJV",
       "theme": "Influence of words, gossip, criticism",
       "script": "scripts/SR_005_James_3_5_10_script.md",
-      "audio": null,
-      "verses": [],
-      "status": "planned"
+      "audio": "SR_005_James_3_5_10.mp3",
+      "verses": [
+        {
+          "ref": "James 3:10",
+          "text": "Out of the same mouth proceedeth blessing and cursing. My brethren, these things ought not so to be.",
+          "translation": "KJV"
+        }
+      ],
+      "status": "ready",
+      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
     },
     {
       "id": "SR_006",
@@ -95,9 +107,16 @@
       "translation": "KJV",
       "theme": "Pride, repentance, dependence on God",
       "script": "scripts/SR_006_James_4_6_10_script.md",
-      "audio": null,
-      "verses": [],
-      "status": "planned"
+      "audio": "SR_006_James_4_6_10.mp3",
+      "verses": [
+        {
+          "ref": "James 4:10",
+          "text": "Humble yourselves in the sight of the Lord, and he shall lift you up.",
+          "translation": "KJV"
+        }
+      ],
+      "status": "ready",
+      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
     },
     {
       "id": "SR_007",
@@ -107,9 +126,16 @@
       "translation": "KJV",
       "theme": "Praying for others and seeking support",
       "script": "scripts/SR_007_James_5_13_16_script.md",
-      "audio": null,
-      "verses": [],
-      "status": "planned"
+      "audio": "SR_007_James_5_13_16.mp3",
+      "verses": [
+        {
+          "ref": "James 5:16",
+          "text": "Confess your faults one to another, and pray one for another, that ye may be healed. The effectual fervent prayer of a righteous man availeth much.",
+          "translation": "KJV"
+        }
+      ],
+      "status": "ready",
+      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
     },
     {
       "id": "SR_008",
@@ -119,9 +145,10 @@
       "translation": "KJV",
       "theme": "Reference recall and real-life scenarios",
       "script": "scripts/SR_008_James_review_script.md",
-      "audio": null,
+      "audio": "SR_008_James_review.mp3",
       "verses": [],
-      "status": "planned"
+      "status": "ready",
+      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
     }
   ],
   "foundationPrayer": {

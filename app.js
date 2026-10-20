@@ -321,8 +321,32 @@ function teardownAudio() {
   }
 }
 
+// A lesson's "audio" field is a bare file name, not a path. The MP3s run about
+// 10 MB each, so they are published as GitHub release assets instead of being
+// committed: a hundred lessons would be a gigabyte of git history and would
+// outgrow what Pages is meant to serve. Try the release first, then a local
+// audio/ folder, so a file you have just rendered plays before you upload it.
+function audioCandidates(lesson) {
+  if (!lesson || !lesson.audio) return [];
+  if (/^(https?:)?\/\//i.test(lesson.audio)) return [lesson.audio];
+  const file = lesson.audio.replace(/^audio\//, '');
+  const urls = [];
+  const base = catalog && catalog.audioBase;
+  if (base) urls.push(base.replace(/\/*$/, '/') + file);
+  urls.push('audio/' + file);
+  return urls;
+}
+
 function setupAudio(lesson) {
-  const a = new Audio(lesson.audio);
+  const urls = audioCandidates(lesson);
+  if (!urls.length) {
+    player.audioFailed = true;
+    player.mode = 'speech';
+    return;
+  }
+
+  const a = new Audio();
+  let source = 0;
   a.preload = 'metadata';
   let last = 0;
   a.addEventListener('timeupdate', () => {
@@ -337,13 +361,22 @@ function setupAudio(lesson) {
     if (player.onFinish) player.onFinish();
   });
   a.addEventListener('error', () => {
-    // Missing or unplayable file: fall back to having the device read the script.
+    // Not published yet, or offline: try the next source, and if none is left,
+    // fall back to having the device read the script.
+    source += 1;
+    if (source < urls.length) {
+      a.src = urls[source];
+      a.load();
+      return;
+    }
     player.audioFailed = true;
     player.mode = 'speech';
     player.audioEl = null;
     renderPlayer();
   });
   player.audioEl = a;
+  a.src = urls[0];
+  a.load();
 }
 
 function fmtTime(sec) {
