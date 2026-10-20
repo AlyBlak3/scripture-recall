@@ -44,37 +44,35 @@ Now a harder one. I will give you the words and you give me the address.
 
 James, chapter one, verse five.
 
-And did you ask? Last lesson you named one decision you lacked wisdom about. Have you actually asked God about it since then?
+And did you ask? Last lesson you named a decision you lacked wisdom about. Have you actually asked God about it since?
 
-[PAUSE: 10s]
+[PAUSE: 8s]
 
-Hold that thought, because today's verse is about exactly that gap — the one between hearing something true and doing it.
+Hold that, because today's verse is about exactly that gap — between hearing something true and doing it.
 
 ## BIBLE CONTEXT
 
-Today's verse comes just three verses after the one you learned in lesson one, and it is the conclusion James has been building toward the whole chapter.
+Today's verse comes three verses after the one you learned in lesson one, and it is the conclusion James has been building toward all chapter.
 
 Here is verse twenty-one, the sentence right before ours:
 
 > Wherefore lay apart all filthiness and superfluity of naughtiness, and receive with meekness the engrafted word, which is able to save your souls.
 
-That is James, chapter one, verse twenty-one. "Superfluity of naughtiness" is older English for an excess of wickedness. "The engrafted word" is a gardening picture — a graft, a branch bound into a tree until it grows as part of it. So the word is not a pamphlet you read; it is meant to be grafted in until it is living tissue.
+That is James, chapter one, verse twenty-one. "Superfluity of naughtiness" is older English for an excess of wickedness. "The engrafted word" is a gardening picture — a graft bound into a tree until it grows as part of it. The word is not a pamphlet you read; it is meant to be grafted in until it is living tissue. And receive it "with meekness" means teachable: not arguing with it, not grading it, not deciding in advance which parts apply to you.
 
-Receive it "with meekness." That means teachable. Not arguing with it, not grading it, not deciding in advance which parts apply to you.
-
-And then verse twenty-two, our verse. Then look at what follows, verses twenty-three through twenty-five:
+Then comes verse twenty-two, ours. And look at what follows, verses twenty-three through twenty-five:
 
 > For if any be a hearer of the word, and not a doer, he is like unto a man beholding his natural face in a glass: For he beholdeth himself, and goeth his way, and straightway forgetteth what manner of man he was. But whoso looketh into the perfect law of liberty, and continueth therein, he being not a forgetful hearer, but a doer of the work, this man shall be blessed in his deed.
 
-That is James, chapter one, verses twenty-three through twenty-five. A "glass" is a mirror. Picture a man who glances in the mirror, sees that something is wrong, walks away, and immediately forgets what he saw. He is not a bad man. He is just not changed. He had the information for about four seconds.
+That is James, chapter one, verses twenty-three through twenty-five. A "glass" is a mirror. Picture a man who glances in it, sees something is wrong, walks away, and immediately forgets what he saw. He is not a bad man. He is just not changed. He had the information for about four seconds.
 
-That is the whole warning. The danger James names is not ignorance. It is the feeling of having dealt with something because you heard it.
+That is the whole warning. The danger is not ignorance; it is the feeling of having dealt with something because you heard it.
 
-And look at the phrase he uses: "deceiving your own selves." Nobody else is fooled by this. The people who live with you know exactly how much of what you have heard has actually arrived. The only person being deceived is you.
+And look at the phrase: "deceiving your own selves." Nobody else is fooled. The people who live with you know exactly how much of what you heard actually arrived.
 
 Verse twenty-five gives the other side. The one who looks into the word, keeps at it, and does the work "shall be blessed in his deed." Not blessed in his notes. Blessed in his deed.
 
-James says the same thing again later. Chapter two, verses fourteen through seventeen:
+James says it again later. Chapter two, verses fourteen through seventeen:
 
 > What doth it profit, my brethren, though a man say he hath faith, and have not works? can faith save him? If a brother or sister be naked, and destitute of daily food, And one of you say unto them, Depart in peace, be ye warmed and filled; notwithstanding ye give them not those things which are needful to the body; what doth it profit? Even so faith, if it hath not works, is dead, being alone.
 
@@ -142,23 +140,9 @@ Again.
 
 [PAUSE: 4s]
 
-Now the whole verse. Take it slowly.
+Now the whole verse and the reference together, with no help.
 
-[PAUSE: 12s]
-
-Here it is again, so you can check yourself.
-
-> But be ye doers of the word, and not hearers only, deceiving your own selves.
-
-Now the reference. Book, chapter, verse.
-
-[PAUSE: 6s]
-
-James, chapter one, verse twenty-two.
-
-And one more time with no help. The whole verse and the reference together.
-
-[PAUSE: 12s]
+[PAUSE: 14s]
 
 > But be ye doers of the word, and not hearers only, deceiving your own selves.
 
@@ -170,35 +154,33 @@ Three scenes, and the first one is uncomfortable, so let's start there.
 
 Scene one. This program. You are listening to a lesson about Scripture while you drive. That is a good thing to do. It is also the exact activity James is warning about, if that is where it stops.
 
-The tension is that listening feels like progress. You finish a lesson and something in you is satisfied, the way it is satisfied after a good sermon or a good book. The feeling is real and the change is zero.
+The tension is that listening feels like progress. You finish a lesson and something in you is satisfied, the way it is after a good sermon. The feeling is real and the change is zero.
 
-The unhelpful response is to listen to more lessons. Volume is the classic substitute for obedience. Another episode, another chapter, another series — and the person closest to you cannot tell the difference.
+The unhelpful response is to listen to more lessons. Volume is the classic substitute for obedience — another episode, another series, and the person closest to you cannot tell the difference.
 
-So here is the practice. Each lesson gives you one specific action. Lesson one asked you to let someone finish and ask a clarifying question. Lesson two asked you to name a decision and tell God you lack wisdom about it. Verse twenty-two says the actions were the lesson. The verse memorizing is in service of them.
+So here is the practice. Each lesson gives you one specific action: lesson one, let someone finish and ask a clarifying question; lesson two, name a decision and tell God you lack wisdom about it. Verse twenty-two says those actions were the lesson. The memorizing is in service of them.
 
 One specific action today: pick the single action from lessons one, two, or three that you have not done, and do it before you sleep tonight.
 
-Scene two. Work. There is a thing you know you should do and keep not doing. Apologize to someone you were short with. Tell your manager the estimate was wrong. Have the hard conversation with the person on your team who is not working out.
+Scene two. Work. There is a thing you know you should do and keep not doing. Apologize to someone you were short with. Tell your manager the estimate was wrong. Have the hard conversation with the person who is not working out.
 
-The tension is that you have already rehearsed it. You have thought about it so many times that it feels partly handled. It isn't. It is a mirror you keep glancing into and walking away from.
+The tension is that you have already rehearsed it so many times it feels partly handled. It isn't. It is a mirror you keep glancing into and walking away from.
 
-The unhelpful response is to keep planning it. Waiting for the perfect wording, the right moment, a day when you have more energy. That delay feels like prudence and functions like avoidance.
-
-Verse twenty-five says the blessing is in the deed. Not in the intention, which you have had for weeks.
+The unhelpful response is to keep planning it — waiting for the perfect wording, the right moment, a day with more energy. That delay feels like prudence and functions like avoidance. Verse twenty-five says the blessing is in the deed, not in the intention you have had for weeks.
 
 One specific action today: the thing you have been meaning to say at work, say it today, imperfectly.
 
 Scene three. Home. Someone in your house has a need you have noticed. Your spouse is running on empty. A child wanted to show you something and you said "in a minute" twice. Your parent is lonelier than they let on.
 
-The unhelpful response is the one James mocks in chapter two: "Depart in peace, be ye warmed and filled." The kind word with no action behind it. "Love you, I'm praying for you, hang in there" — and nothing moves.
+The unhelpful response is the one James mocks in chapter two: "Depart in peace, be ye warmed and filled." The kind word with no action behind it, and nothing moves.
 
-Being a doer here is unglamorous. It is taking a task off someone's plate without being asked. It is sitting down when you planned to keep moving. It is making the phone call instead of thinking warmly about the person.
+Being a doer here is unglamorous. Taking a task off someone's plate without being asked. Sitting down when you planned to keep moving. Making the phone call instead of thinking warmly about the person.
 
 One specific action today: one need you have noticed in your home, meet it today without announcing it.
 
-Now a caution, and it is an important one. James is not saying you earn God's favor by working hard, and he is not saying your performance is what makes you acceptable to God. Look again at verse twenty-one: you receive the word with meekness, and it is the word that is "able to save your souls." The doing comes after the receiving and grows out of it, like a graft growing into a tree. This verse is not a whip. It is a test of whether the word has actually been planted.
+Now a caution, and it is important. James is not saying you earn God's favor by working hard, or that your performance makes you acceptable to God. Look again at verse twenty-one: you receive the word with meekness, and it is the word that is "able to save your souls." The doing comes after the receiving and grows out of it, like a graft growing into a tree. This verse is not a whip; it is a test of whether the word has actually been planted.
 
-And one more thing. "Doers of the word" means doing what the word says, not doing whatever you can think of. Busyness is not obedience either. A life crowded with religious activity can be just as deaf as a life with none.
+And "doers of the word" means doing what the word says, not whatever you can think of. Busyness is not obedience. A life crowded with religious activity can be just as deaf as a life with none.
 
 ## ACTIVE RECALL
 
@@ -260,9 +242,9 @@ Now, prayer. A principle first.
 
 If today's verse is true, it changes what we pray for. Most of us pray for information we already have. "Lord, show me what to do" — when the honest prayer is "Lord, I know what to do and I do not want to do it. Make me willing."
 
-That second prayer is harder to say and much more useful. It is also more honest, and God is not shocked by it. There is a kind of praying that is really just delay, a way to look reverent while standing still. Asking for willingness breaks that.
+That second prayer is harder to say and much more useful. There is a kind of praying that is really just delay, a way to look reverent while standing still. Asking for willingness breaks that.
 
-So add this to how you pray: after you ask God for wisdom, ask Him for the nerve to act on what He already told you.
+So add this: after you ask God for wisdom, ask Him for the nerve to act on what He already told you.
 
 Now the foundation prayer. You have three lines. Let's hear them.
 

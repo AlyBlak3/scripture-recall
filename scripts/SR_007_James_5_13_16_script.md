@@ -18,11 +18,9 @@ Welcome back to Scripture Recall. This is lesson seven.
 
 Today is James, chapter five, verses thirteen through sixteen, on prayer. We will read the whole passage and memorize verse sixteen.
 
-This is the lesson that explains the prayer list you have been carrying through every one of these lessons.
+This lesson explains the prayer list you have carried through every one of these lessons.
 
-No screen needed. Eyes on the road if you are driving. Real silence after each question.
-
-Review first.
+No screen needed. Eyes on the road. Review first.
 
 ## REVIEW — JAMES 4:10 AND 1:5
 
@@ -48,15 +46,11 @@ James, chapter four, verse six.
 
 ## BIBLE CONTEXT
 
-James has been building to this. He opened the letter telling us to ask for wisdom. In chapter four he told us we have not because we ask not, and that we ask amiss. Now, at the end, he puts prayer in the middle of ordinary life and ordinary bodies.
+James has been building to this. He opened the letter telling us to ask for wisdom, and in chapter four he told us we have not because we ask not, and that we ask amiss. Now, at the end, he puts prayer in the middle of ordinary life and ordinary bodies.
 
-Just before our passage, chapter five, verses seven and eight:
+Just before our passage, in verses seven and eight, he tells us to be patient like a husbandman — a farmer — who waits for "the precious fruit of the earth." That is the right picture for prayer: you do the work, you wait through a season you cannot hurry, and the growth is not yours to manufacture.
 
-> Be patient therefore, brethren, unto the coming of the Lord. Behold, the husbandman waiteth for the precious fruit of the earth, and hath long patience for it, until he receive the early and latter rain. Be ye also patient; stablish your hearts: for the coming of the Lord draweth nigh.
-
-That is James, chapter five, verses seven and eight. A husbandman is a farmer. And a farmer's patience is the right picture for prayer: you do the work, you wait through a season you cannot hurry, and the growth is not yours to manufacture.
-
-Then, in verse eleven, he names Job and says the Lord is "very pitiful, and of tender mercy" — full of compassion. Keep that in your ear, because we are about to talk about sickness.
+Then in verse eleven he names Job and says the Lord is "very pitiful, and of tender mercy" — full of compassion. Keep that in your ear, because we are about to talk about sickness.
 
 Here is our passage, verses thirteen through sixteen.
 
@@ -64,43 +58,29 @@ Here is our passage, verses thirteen through sixteen.
 
 That is James, chapter five, verses thirteen through sixteen.
 
-Look at the structure. Three conditions, three responses. Afflicted — pray. Merry — sing. Sick — call for help. James takes the whole range of a human week and puts prayer through all of it. Note that the glad response is also godward. Many of us only pray in the afflicted column.
+Look at the structure. Three conditions, three responses. Afflicted — pray. Merry — sing. Sick — call for help. James takes the whole range of a human week and puts prayer through all of it. Note that the glad response is also godward; many of us only pray in the afflicted column.
 
-"Afflicted" here means suffering hardship. "Merry" means cheerful, in good spirits — not drunk or frivolous.
+"Afflicted" means suffering hardship. "Merry" means cheerful, in good spirits, not drunk or frivolous. "Faults" means failings. "Effectual fervent" describes something actively at work, and "availeth much" means it accomplishes a great deal.
 
-Verse fourteen moves the initiative: the sick person calls. That is striking, because it means you are expected to tell people. The default in our culture is to go quiet and handle it privately. James assumes the opposite. And the anointing with oil in that time carried both a medicinal and a setting-apart sense; churches practice this differently today, and James's point is the praying, done together, in the name of the Lord.
+Verse fourteen moves the initiative: the sick person calls. That means you are expected to tell people. Our default is to go quiet and handle it privately; James assumes the opposite. The anointing with oil then carried both a medicinal and a setting-apart sense, churches practice it differently today, and his point is the praying, done together, in the name of the Lord. Then verse sixteen, ours, moves it from the elders to everybody.
 
-Then verse sixteen, our verse, moves it from the elders to everybody: confess your faults one to another, and pray one for another.
+Verses seventeen and eighteen give the example, and it is deliberately ordinary. Elias — Elijah — "was a man subject to like passions as we are." He prayed that it would not rain, and later prayed again and the rain came. Subject to like passions means he was made of the same stuff you are: not a spiritual superhuman. And notice he prayed again. Persistence is in the example.
 
-"Faults" means failings or trespasses. "Effectual fervent" translates a word about something actively at work and energetic. And "availeth much" means it accomplishes a great deal.
+Now the careful part, because verse fifteen gets handled badly.
 
-And then verses seventeen and eighteen give the example, and the example is deliberately ordinary:
+"The prayer of faith shall save the sick, and the Lord shall raise him up." That is a real promise about God's power and compassion, and it is not a mechanism you operate. Elsewhere faithful people are not healed: Paul asked three times about his own affliction and was told God's grace was sufficient instead, and he mentions Timothy's frequent infirmities and a coworker left behind sick. James himself, four verses earlier, holds up the prophets and Job as his examples of patience. Scripture does not teach that enough faith always produces healing now.
 
-> Elias was a man subject to like passions as we are, and he prayed earnestly that it might not rain: and it rained not on the earth by the space of three years and six months. And he prayed again, and the heaven gave rain, and the earth brought forth her fruit.
+Two things follow. First, nobody has the right to tell a sick person they are still sick because their faith was weak. The text does not say that, and saying it is cruelty with a Bible verse attached.
 
-That is James, chapter five, verses seventeen and eighteen. Elias is Elijah. "Subject to like passions as we are" means he was made of the same stuff you are. Not a spiritual superhuman — a man with the same nerves and moods. And notice "he prayed again." Persistence is in the example.
-
-Now the careful part, and we are going to be careful, because verse fifteen gets handled badly.
-
-"The prayer of faith shall save the sick, and the Lord shall raise him up." This is a real promise about God's power and His compassion, and it is not a mechanism you operate. Elsewhere in Scripture faithful people are not healed: Paul asked three times about his own affliction and was told God's grace was sufficient instead; Paul mentions Timothy's frequent infirmities and a coworker left behind sick. James himself, four verses earlier, holds up the prophets and Job — people who suffered a long time — as his examples of patience. So Scripture does not teach that enough faith always produces healing now.
-
-Two things follow from that. First, nobody has the right to tell a sick person that they are still sick because their faith was weak. The text does not say that, and saying it to someone is cruelty with a Bible verse attached.
-
-Second, look closely at the end of verse fifteen: "and if he have committed sins." If. James does not assume that sickness was caused by sin. He leaves room for the case where sin is involved and does not force it onto every illness.
+Second, look at the end of verse fifteen: "and if he have committed sins." If. James does not assume sickness was caused by sin; he leaves room for the case where it is involved without forcing it onto every illness.
 
 And praying is not a substitute for medicine. The oil in verse fourteen is, if anything, evidence of the opposite. Call the elders and call the doctor.
 
 ## SCRIPTURE — EXACT QUOTATION
 
-Here is the verse we are memorizing, in the exact wording of the King James Version. James, chapter five, verse sixteen.
+Here is the verse we are memorizing, in the exact wording of the King James Version. James, chapter five, verse sixteen, in two halves.
 
 [PAUSE: 2s]
-
-> Confess your faults one to another, and pray one for another, that ye may be healed. The effectual fervent prayer of a righteous man availeth much.
-
-[PAUSE: 3s]
-
-Once more, slowly, in two halves.
 
 > Confess your faults one to another, and pray one for another, that ye may be healed.
 
@@ -132,12 +112,6 @@ Second phrase.
 
 [PAUSE: 4s]
 
-Again.
-
-> and pray one for another,
-
-[PAUSE: 4s]
-
 Third phrase.
 
 > that ye may be healed.
@@ -151,12 +125,6 @@ Now the first sentence, whole.
 [PAUSE: 10s]
 
 Now the second sentence, in two pieces. First.
-
-> The effectual fervent prayer of a righteous man
-
-[PAUSE: 5s]
-
-Again.
 
 > The effectual fervent prayer of a righteous man
 
@@ -200,13 +168,13 @@ James, chapter five, verse thirteen.
 
 Three scenes.
 
-Scene one. Something is wrong and you have told no one. A diagnosis you are waiting on. A job that is ending. A marriage that is in trouble. You have decided to carry it alone until you have better news to report.
+Scene one. Something is wrong and you have told no one. A diagnosis you are waiting on. A job ending. A marriage in trouble. You decided to carry it alone until you have better news to report.
 
-The tension is that telling people feels like a loss of control. You do not want pity, you do not want it discussed, and you do not want to be a project.
+The tension is that telling people feels like losing control. You do not want pity, you do not want it discussed, and you do not want to be a project.
 
-The unhelpful response is the one most of us pick: go quiet, stay busy, say "we're good" when asked. Then, months later, people find out and say they would have helped.
+The unhelpful response is what most of us pick: go quiet, stay busy, say "we're good" when asked. Then months later people find out and say they would have helped.
 
-Verse fourteen puts the first move on you: "let him call for the elders." The sick person initiates. That is not weakness, it is obedience, and it is the only way the "one for another" in verse sixteen can happen at all.
+Verse fourteen puts the first move on you: "let him call for the elders." That is not weakness, it is obedience, and it is the only way the "one for another" of verse sixteen can happen at all.
 
 One specific action today: tell one trustworthy person the thing you have been carrying alone, and ask them to pray for it by name.
 
@@ -214,23 +182,23 @@ Scene two. Someone told you a need and you said "I'll pray for you." Three weeks
 
 The tension is that we mean it in the moment. We are not lying. We just have no system, and sincerity evaporates in about four hours.
 
-The unhelpful response is the upgrade in words instead of action — saying it more warmly, promising harder. That is exactly the "be ye warmed and filled" problem from chapter two.
+The unhelpful response is upgrading the words instead of acting — saying it more warmly, promising harder. That is the "be ye warmed and filled" problem from chapter two.
 
-This is what the prayer register in this program is for. Write the person down, write what they actually asked for, and keep it in front of you. Do not quietly drop it because time passed, and do not decide on your own that the matter is resolved. In this program the rule is firm: a request stays active until the person tells you otherwise. We do not assume someone recovered, and we never invent an answer they did not report.
+This is what the prayer register is for. Write the person down, write what they actually asked for, and keep it in front of you. The rule here is firm: a request stays active until the person tells you otherwise. We do not assume someone recovered, and we never invent an answer they did not report.
 
 One specific action today: add one person's actual request to your prayer list — their words, not your summary — and pray it once today.
 
 Scene three. The confession half of the verse, which we skip. "Confess your faults one to another" is the clause nobody memorizes with enthusiasm.
 
-The tension is obvious. Being known is expensive, and most of us have been burned by someone who could not hold what we told them.
+Being known is expensive, and most of us have been burned by someone who could not hold what we told them.
 
-Two unhelpful responses. One is total concealment, where you are the only one who knows how your week actually went. The other is reckless disclosure — announcing everything to everyone, which is not confession, it is a performance of honesty.
+Two unhelpful responses. Total concealment, where you are the only one who knows how your week actually went. Or reckless disclosure, announcing everything to everyone, which is not confession but a performance of honesty.
 
-The middle path is small and specific: one or two people who have earned it, told the real thing, with no spin. Notice the verse ties confessing and praying together — "confess your faults one to another, and pray one for another." The point is not the airing. It is being prayed for about the real thing instead of the presentable version of it.
+The middle path is small and specific: one or two people who have earned it, told the real thing, with no spin. And the verse ties confessing and praying together — the point is not the airing, it is being prayed for about the real thing instead of the presentable version.
 
 One specific action today: with one person you trust, name one actual failing of yours — not a general one — and ask them to pray about it.
 
-Now one more caution, on "the effectual fervent prayer of a righteous man availeth much." Righteous here does not mean a spiritual elite class whose prayers count more. The very next verse makes a point of saying Elias was a man exactly like us. And fervent does not mean loud or emotionally intense. Volume is not the active ingredient. He prayed earnestly, and he prayed again.
+One more caution, on "the effectual fervent prayer of a righteous man availeth much." Righteous does not mean a spiritual elite whose prayers count more — the very next verse makes a point of saying Elias was a man exactly like us. And fervent does not mean loud or emotionally intense. Volume is not the active ingredient. He prayed earnestly, and he prayed again.
 
 ## ACTIVE RECALL
 
@@ -248,49 +216,31 @@ Question two. Where is it found? Book, chapter, verse.
 
 James, chapter five, verse sixteen.
 
-Question three. Fill in the missing words. "Confess your faults one to another, and pray one for another, ... "
+Question three. In verse thirteen, what are the two conditions and the two responses, and in verse fourteen who takes the first step when someone is sick?
 
-[PAUSE: 10s]
+[PAUSE: 14s]
 
-That ye may be healed. The effectual fervent prayer of a righteous man availeth much.
+Is any afflicted? Let him pray. Is any merry? Let him sing psalms. And the sick person takes the first step: he calls for the elders.
 
-Question four. In verse thirteen, what are the two conditions and the two responses?
-
-[PAUSE: 12s]
-
-Is any afflicted? Let him pray. Is any merry? Let him sing psalms.
-
-Question five. In verse fourteen, who takes the first step when someone is sick?
-
-[PAUSE: 10s]
-
-The sick person. He calls for the elders of the church.
-
-Question six. Does this passage teach that enough faith always produces healing now? Why or why not?
+Question four. Does this passage teach that enough faith always produces healing now? Why or why not?
 
 [PAUSE: 15s]
 
-No. It is a real promise about God's power and compassion, not a mechanism we operate. Scripture elsewhere shows faithful people who were not healed, and James himself holds up Job and the prophets as examples of long patience. And nobody may tell a sick person their faith failed.
+No. It is a real promise about God's power and compassion, not a mechanism we operate. Scripture shows faithful people who were not healed, and James holds up Job and the prophets as examples of long patience. And nobody may tell a sick person their faith failed.
 
-Question seven. What is the significance of "if he have committed sins" in verse fifteen?
-
-[PAUSE: 12s]
-
-The word "if." James does not assume sickness is caused by sin. He leaves room for the case where sin is involved without forcing it onto every illness.
-
-Question eight. What does James say about Elias in verse seventeen, and why does it matter?
+Question five. What is the significance of "if he have committed sins" in verse fifteen?
 
 [PAUSE: 12s]
 
-He was a man subject to like passions as we are — made of the same stuff we are. And he prayed again. Persistence, by an ordinary man.
+The word "if." James does not assume sickness is caused by sin.
 
-Question nine, review. What does James, chapter four, verse ten say?
+Question six. What does James say about Elias, and why does it matter?
 
-[PAUSE: 10s]
+[PAUSE: 12s]
 
-> Humble yourselves in the sight of the Lord, and he shall lift you up.
+He was a man subject to like passions as we are, made of the same stuff. And he prayed again. Persistence, by an ordinary man.
 
-Question ten, for yourself. Who do you need to actually pray for by name today, and who do you need to tell the truth to?
+Question seven, for yourself. Who do you need to actually pray for by name today, and who do you need to tell the truth to?
 
 [PAUSE: 15s]
 
@@ -300,11 +250,11 @@ Hold both of those.
 
 Now, prayer. A principle first, and today it is persistence, which is the one most people quit on.
 
-Elijah prayed, and then he prayed again. The farmer waits through a season he cannot hurry. Nothing in this passage suggests that praying once and seeing nothing means the answer is no.
+Elijah prayed, and then prayed again. The farmer waits through a season he cannot hurry. Nothing here suggests that praying once and seeing nothing means the answer is no.
 
-Here is what persistence actually looks like, and it is unglamorous. You keep the same names in front of you for months. You pray the same short sentence for your brother-in-law for two years. You do not escalate the language or manufacture feeling. You just keep bringing it.
+Persistence is unglamorous. You keep the same names in front of you for months. You pray the same short sentence for your brother-in-law for two years, without escalating the language or manufacturing feeling. You just keep bringing it.
 
-And this is where the rule for your prayer list comes from. We carry a request forward until the person tells us something changed. We never close someone's request because it has been a long time, and we never claim an answer they did not report. If something is answered, we say so and give thanks. If it is not, we keep asking.
+And that is where the rule for your prayer list comes from. We carry a request forward until the person tells us something changed. We never close it because time passed, and we never claim an answer they did not report.
 
 Now the whole foundation prayer, all five lines, from memory.
 
@@ -328,9 +278,9 @@ Let's pray.
 
 Father, thank You that You are full of compassion and tender mercy, and that You invite ordinary people to ask You for real things.
 
-Forgive us for how often we have said we would pray and then forgotten. Forgive us for carrying things alone that we were meant to bring to You and to each other.
+Forgive us for how often we said we would pray and then forgot, and for carrying alone what we were meant to bring to You and to each other.
 
-For everyone we have named, and for the ones we keep naming week after week with nothing visible yet: we are not quitting on them. You know each situation exactly as it is. Be near the ones who are sick, and give us the sense to tell someone the truth about ourselves.
+For everyone we have named, and for the ones we keep naming week after week with nothing visible yet: we are not quitting on them. Be near the ones who are sick, and give us the sense to tell someone the truth about ourselves.
 
 Give us wisdom today. Teach us to listen before we speak. Make our words patient, truthful, and kind. Help us trust You and obey what we learn.
 
@@ -354,12 +304,6 @@ The reference.
 
 James, chapter five, verse sixteen.
 
-And the short one from verse thirteen.
-
-[PAUSE: 6s]
-
-> Is any among you afflicted? let him pray.
-
-That is lesson seven. Next lesson is the review of James — all seven passages, no new verse, and real scenarios where you have to pick the right one from memory. Come to it having done the praying.
+That is lesson seven. Next lesson is the review of James — all seven passages, no new verse, and real scenarios where you pick the right one from memory.
 
 Go pray for someone by name.

@@ -116,6 +116,27 @@ All eight lessons of James are written, verified, and rendered.
 Scripture is rendered slower than teaching, with a longer breath after it, which is most
 of what makes the difference between "reading" and "narrating."
 
+### Keeping a lesson inside its target length
+
+The master plan asks for 15-20 minutes. Rendering takes minutes per lesson, which is far
+too slow a loop for editing a script down to length, so estimate instead:
+
+```sh
+python3 tools/estimate_duration.py
+```
+
+It parses a script exactly as `build_audio.py` does and predicts the runtime from the
+words, the slower Scripture rate, the real silences, and the breath after each segment.
+The calibration is measured rather than guessed: across the first rendered set, `say` ran
+3.8%-6.7% slower than its nominal words-per-minute, because the rate flag does not
+account for punctuation pauses. The high end of that range is used, so the estimate errs
+long. It flags any lesson over 20 minutes and exits nonzero, so it can gate a commit.
+
+Each lesson runs about 1,800 words of teaching plus four minutes of real silence. When a
+lesson comes in long, the honest places to cut are the Bible-context exposition and the
+application prose — not the pauses, the quoted Scripture, or the recall questions, which
+are the parts doing the actual work.
+
 ### 3. Why this instead of Higgsfield
 
 Higgsfield and similar services do have more natural voices, but they charge per
@@ -149,9 +170,8 @@ never be written into a file that might get shared.
 > lessons exist, and leaves Pages serving only the app. `audioBase` in `lessons.json`
 > points at the release; change it and every lesson follows.
 >
-> One leftover: lesson 001's MP3 was committed before this arrangement, so it is still in
-> the git history and adds about 10 MB to a fresh clone. Clearing that needs a history
-> rewrite, which has not been done.
+> The git history was rewritten once to remove the lesson 001 MP3 that predated this
+> arrangement, so no audio has ever been committed on the current history.
 
 ## Scripture accuracy
 
@@ -199,5 +219,6 @@ scripts/            lesson scripts in Markdown — this is where writing happens
 audio/              rendered MP3s, for background and locked-screen listening
 tools/build_audio.py  renders a lesson script to MP3 with real silences, offline
 tools/verify_scripture.py  checks every quoted line in every script against the KJV
+tools/estimate_duration.py  predicts a lesson's runtime without rendering it
 Scripture_Recall_Audio_Bible_System.md    the master plan
 ```
