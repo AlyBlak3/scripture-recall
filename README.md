@@ -59,9 +59,11 @@ must be the exact verified text.
 
 ## What the app does on its own
 
-- **Spaced repetition.** Finishing a lesson schedules its verse for 1, 3, 7, 14, 30, 60,
-  then 120 days out. Answering "needs work" moves it back a step so it returns sooner.
-  The master plan's review schedule, handled automatically instead of in a CSV.
+- **Spaced repetition.** Finishing a lesson brings its verse back later in the same
+  session, then the next day, then 3, 7, 14, 30 and 60 days out — the master plan's
+  schedule, handled automatically instead of in a CSV. Answering "needs work" moves it
+  back a step so it returns sooner. The intervals live in `reviewScheduleDays` in
+  `lessons.json`, so changing the schedule does not mean touching code.
 - **Quick review.** When verses come due, the app builds a review session on the spot —
   reference, real silence, then the answer. No script file needed.
 - **Living prayer register.** Add a request and it is read in every lesson's closing
@@ -173,6 +175,20 @@ never be written into a file that might get shared.
 > The git history was rewritten once to remove the lesson 001 MP3 that predated this
 > arrangement, so no audio has ever been committed on the current history.
 
+## Tests
+
+The scheduler is the only real logic in the app, and it is the easiest thing to break
+silently — a wrong interval shows up as a verse quietly never coming back.
+
+```sh
+node tools/test_schedule.js
+```
+
+`app.js` is browser code with no module system, so the test loads the file itself behind
+stub globals and calls the real functions. Testing a copy of the logic would prove
+nothing. It also accepts a path, which is how a suspected regression gets confirmed:
+reintroduce the bug in a copy and check that the test actually fails on it.
+
 ## Scripture accuracy
 
 Every quoted line in every script is checked mechanically rather than by eye:
@@ -220,5 +236,6 @@ audio/              rendered MP3s, for background and locked-screen listening
 tools/build_audio.py  renders a lesson script to MP3 with real silences, offline
 tools/verify_scripture.py  checks every quoted line in every script against the KJV
 tools/estimate_duration.py  predicts a lesson's runtime without rendering it
+tools/test_schedule.js  tests the verse scheduler against the real app.js
 Scripture_Recall_Audio_Bible_System.md    the master plan
 ```

@@ -12,7 +12,13 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g,
   c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const KEY = 'scriptureRecall.v1';
-const INTERVALS = [1, 3, 7, 14, 30, 60, 120]; // days until next review, by step
+
+/* Days until the next review, by step. lessons.json owns this as
+   reviewScheduleDays; this is only the fallback when the catalog has not loaded
+   or carries something unusable. The master plan's schedule is: later in the
+   same session, the next day, three days, a week, two weeks, a month, then
+   periodically. A leading 0 is what makes the same-session review happen. */
+const DEFAULT_INTERVALS = [0, 1, 3, 7, 14, 30, 60];
 
 const defaultState = () => ({
   verses: {},        // ref -> { ref, text, translation, step, status, lastReviewed, nextReview }
@@ -54,6 +60,8 @@ function addDays(iso, n) {
 
 function prettyDate(iso) {
   if (!iso) return '';
+  if (iso === today()) return 'today';
+  if (iso === addDays(today(), 1)) return 'tomorrow';
   const d = new Date(iso + 'T12:00:00');
   return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 }
@@ -531,18 +539,28 @@ function skip(dir) {
 /* ============================== verse scheduling ============================== */
 
 function recordVerse(v, gotIt) {
+  const intervals = reviewIntervals();
   const existing = state.verses[v.ref];
   const entry = existing || {
     ref: v.ref, text: v.text, translation: v.translation || 'KJV',
     step: 0, status: 'learning', history: [],
   };
   entry.text = v.text || entry.text;
-  entry.step = gotIt
-    ? Math.min(entry.step + 1, INTERVALS.length - 1)
-    : Math.max(0, entry.step - 1);
-  entry.status = entry.step === 0 ? 'learning' : entry.step >= 5 ? 'mastered' : 'reviewing';
+  // step is the index of the interval to use now. A verse met for the first
+  // time is scheduled at step 0 rather than advanced past it, so the first
+  // interval is actually used; advancing here would skip it and send a
+  // brand-new verse straight to the second one.
+  if (existing) {
+    entry.step = gotIt
+      ? Math.min(entry.step + 1, intervals.length - 1)
+      : Math.max(0, entry.step - 1);
+  } else if (!gotIt) {
+    entry.step = 0;
+  }
+  entry.status = entry.step === 0 ? 'learning'
+    : entry.step >= intervals.length - 2 ? 'mastered' : 'reviewing';
   entry.lastReviewed = today();
-  entry.nextReview = addDays(today(), INTERVALS[entry.step]);
+  entry.nextReview = addDays(today(), intervals[entry.step]);
   entry.history = (entry.history || []).concat([{ date: today(), gotIt: !!gotIt }]).slice(-20);
   state.verses[v.ref] = entry;
   save();
@@ -582,6 +600,16 @@ function spokenRef(ref) {
 
 let catalog = null;
 let scriptCache = {};
+
+/* The review schedule lives in lessons.json so it can be changed without
+   touching code. Anything missing or malformed falls back to the default
+   rather than producing NaN dates. */
+function reviewIntervals() {
+  const days = catalog && catalog.reviewScheduleDays;
+  const usable = Array.isArray(days) && days.length &&
+    days.every(n => typeof n === 'number' && isFinite(n) && n >= 0);
+  return usable ? days : DEFAULT_INTERVALS;
+}
 
 async function boot() {
   try {
@@ -850,7 +878,9 @@ function renderScorecard(verses, heading) {
     recordVerse(verses[i], gotIt);
     const r = el('view').querySelector('[data-result="' + i + '"]');
     const e = state.verses[verses[i].ref];
-    r.textContent = (gotIt ? 'Next review ' : 'Back sooner — next review ') + prettyDate(e.nextReview);
+    r.textContent = e.nextReview === today()
+      ? (gotIt ? 'Again later in this session' : 'Needs work — again later in this session')
+      : (gotIt ? 'Next review ' : 'Back sooner — next review ') + prettyDate(e.nextReview);
     renderTabs();
   };
   el('view').querySelectorAll('[data-got]').forEach(b =>
