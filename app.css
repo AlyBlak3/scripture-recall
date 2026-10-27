@@ -379,3 +379,11 @@ footer.foot {
   font-size: 13px;
   color: var(--ink-faint);
 }
+
+/* Foundation prayer, in the Prayer tab. One line per line of the prayer, so it
+   reads the way it is said rather than as a paragraph. */
+.fp-lines { margin: 0 0 10px }
+.fp-lines div { padding: 3px 0; line-height: 1.45 }
+.fp-old { margin-top: 10px; font-size: 0.92rem }
+.fp-old summary { cursor: pointer; color: var(--ink-soft) }
+.fp-old .fp-lines { margin-top: 8px; opacity: 0.85 }

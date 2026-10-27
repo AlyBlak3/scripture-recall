@@ -16,11 +16,17 @@ Exit status is nonzero if anything fails, so this can gate a commit.
 
 import glob
 import json
+import os
 import re
 import sys
 import urllib.request
 
-BOOKS = {'james': (1, 5)}   # book -> (first chapter, last chapter) in use
+# Chapters the lessons quote from. Psalms is listed chapter by chapter rather
+# than as a range because the unit uses seven of its hundred and fifty.
+BOOKS = {
+    'james': [1, 2, 3, 4, 5],
+    'psalms': [1, 19, 23, 46, 51, 103, 139],
+}
 CACHE = {}
 
 
@@ -46,8 +52,8 @@ def chapter_text(book, chapter):
 
 def corpus():
     parts = []
-    for book, (first, last) in BOOKS.items():
-        for ch in range(first, last + 1):
+    for book, chapters in BOOKS.items():
+        for ch in chapters:
             parts.append(chapter_text(book, ch))
     return ' '.join(parts)
 
@@ -61,6 +67,22 @@ def quoted_lines(path):
                 text = line.lstrip('>').strip()
                 if text and not text.startswith('**'):
                     out.append((n, text))
+    return out
+
+
+def catalog_verses():
+    """The verse texts in lessons.json, which the app speaks during review.
+
+    A typo here is worse than one in a script: the review session reads this
+    text, and it is also what gets scheduled and drilled for months.
+    """
+    if not os.path.exists('lessons.json'):
+        return []
+    catalog = json.load(open('lessons.json'))
+    out = []
+    for lesson in catalog.get('lessons', []):
+        for v in lesson.get('verses', []):
+            out.append((lesson['id'], v.get('ref', '?'), v.get('text', '')))
     return out
 
 
@@ -86,6 +108,19 @@ def main():
         for n, q in misses:
             print('       line %d does not match the KJV:' % n)
             print('       %s' % q)
+
+    # Only check the index when checking everything; a single-file run is for
+    # iterating on one script.
+    if len(sys.argv) <= 1:
+        verses = catalog_verses()
+        misses = [(i, ref, t) for i, ref, t in verses if normalize(t) not in text]
+        print('%s %-42s %3d verse texts' % ('ok  ' if not misses else 'FAIL',
+                                            'lessons.json', len(verses)))
+        for i, ref, t in misses:
+            print('       %s (%s) does not match the KJV:' % (i, ref))
+            print('       %s' % t)
+        total += len(verses)
+        bad += len(misses)
 
     print('\n%d quoted lines checked, %d mismatched.' % (total, bad))
     if bad:

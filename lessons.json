@@ -1,6 +1,6 @@
 {
   "program": "Scripture Recall",
-  "prayerVersion": "v1",
+  "prayerVersion": "v2",
   "audioBase": "https://github.com/AlyBlak3/scripture-recall/releases/download/audio-v1/",
   "audioNote": "MP3s are ~10 MB each, so they are published as GitHub release assets instead of committed to the repo. The app falls back to a local audio/ folder when a file is not on the release yet.",
   "lessons": [
@@ -149,18 +149,180 @@
       "verses": [],
       "status": "ready",
       "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+    },
+    {
+      "id": "SR_009",
+      "number": 9,
+      "title": "The Two Ways",
+      "passage": "Psalm 1:1-2",
+      "translation": "KJV",
+      "theme": "Inputs, drift, and meditation",
+      "script": "scripts/SR_009_Psalm_1_script.md",
+      "audio": "SR_009_Psalm_1.mp3",
+      "verses": [
+        {
+          "ref": "Psalm 1:1-2",
+          "text": "Blessed is the man that walketh not in the counsel of the ungodly, nor standeth in the way of sinners, nor sitteth in the seat of the scornful. But his delight is in the law of the LORD; and in his law doth he meditate day and night.",
+          "translation": "KJV"
+        }
+      ],
+      "status": "ready",
+      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+    },
+    {
+      "id": "SR_010",
+      "number": 10,
+      "title": "The Shepherd",
+      "passage": "Psalm 23:1-3",
+      "translation": "KJV",
+      "theme": "Rest, restoration, and guidance",
+      "script": "scripts/SR_010_Psalm_23_1_3_script.md",
+      "audio": "SR_010_Psalm_23_1_3.mp3",
+      "verses": [
+        {
+          "ref": "Psalm 23:1-3",
+          "text": "The LORD is my shepherd; I shall not want. He maketh me to lie down in green pastures: he leadeth me beside the still waters. He restoreth my soul: he leadeth me in the paths of righteousness for his name's sake.",
+          "translation": "KJV"
+        }
+      ],
+      "status": "ready",
+      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+    },
+    {
+      "id": "SR_011",
+      "number": 11,
+      "title": "Through the Valley",
+      "passage": "Psalm 23:4-6",
+      "translation": "KJV",
+      "theme": "Fear, presence, and unresolved hostility",
+      "script": "scripts/SR_011_Psalm_23_4_6_script.md",
+      "audio": "SR_011_Psalm_23_4_6.mp3",
+      "verses": [
+        {
+          "ref": "Psalm 23:4-6",
+          "text": "Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me; thy rod and thy staff they comfort me. Thou preparest a table before me in the presence of mine enemies: thou anointest my head with oil; my cup runneth over. Surely goodness and mercy shall follow me all the days of my life: and I will dwell in the house of the LORD for ever.",
+          "translation": "KJV"
+        }
+      ],
+      "status": "ready",
+      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+    },
+    {
+      "id": "SR_012",
+      "number": 12,
+      "title": "A Clean Heart",
+      "passage": "Psalm 51:10-12",
+      "translation": "KJV",
+      "theme": "Confession and repair",
+      "script": "scripts/SR_012_Psalm_51_10_12_script.md",
+      "audio": "SR_012_Psalm_51_10_12.mp3",
+      "verses": [
+        {
+          "ref": "Psalm 51:10-12",
+          "text": "Create in me a clean heart, O God; and renew a right spirit within me. Cast me not away from thy presence; and take not thy holy spirit from me. Restore unto me the joy of thy salvation; and uphold me with thy free spirit.",
+          "translation": "KJV"
+        }
+      ],
+      "status": "ready",
+      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+    },
+    {
+      "id": "SR_013",
+      "number": 13,
+      "title": "Refuge",
+      "passage": "Psalm 46:1-3",
+      "translation": "KJV",
+      "theme": "Fear when the ground moves",
+      "script": "scripts/SR_013_Psalm_46_1_3_script.md",
+      "audio": "SR_013_Psalm_46_1_3.mp3",
+      "verses": [
+        {
+          "ref": "Psalm 46:1-3",
+          "text": "God is our refuge and strength, a very present help in trouble. Therefore will not we fear, though the earth be removed, and though the mountains be carried into the midst of the sea; Though the waters thereof roar and be troubled, though the mountains shake with the swelling thereof. Selah.",
+          "translation": "KJV"
+        }
+      ],
+      "status": "ready",
+      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+    },
+    {
+      "id": "SR_014",
+      "number": 14,
+      "title": "Bless the Lord, O My Soul",
+      "passage": "Psalm 103:1-2",
+      "translation": "KJV",
+      "theme": "Gratitude you do not feel",
+      "script": "scripts/SR_014_Psalm_103_1_2_script.md",
+      "audio": "SR_014_Psalm_103_1_2.mp3",
+      "verses": [
+        {
+          "ref": "Psalm 103:1-2",
+          "text": "Bless the LORD, O my soul: and all that is within me, bless his holy name. Bless the LORD, O my soul, and forget not all his benefits:",
+          "translation": "KJV"
+        }
+      ],
+      "status": "ready",
+      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+    },
+    {
+      "id": "SR_015",
+      "number": 15,
+      "title": "Words and Meditation",
+      "passage": "Psalm 19:14",
+      "translation": "KJV",
+      "theme": "Speech, rehearsal, and whose approval",
+      "script": "scripts/SR_015_Psalm_19_14_script.md",
+      "audio": "SR_015_Psalm_19_14.mp3",
+      "verses": [
+        {
+          "ref": "Psalm 19:14",
+          "text": "Let the words of my mouth, and the meditation of my heart, be acceptable in thy sight, O LORD, my strength, and my redeemer.",
+          "translation": "KJV"
+        }
+      ],
+      "status": "ready",
+      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+    },
+    {
+      "id": "SR_016",
+      "number": 16,
+      "title": "Review of the Psalms",
+      "passage": "Psalms (review)",
+      "translation": "KJV",
+      "theme": "Reference recall and real-life scenarios",
+      "script": "scripts/SR_016_Psalms_review_script.md",
+      "audio": "SR_016_Psalms_review.mp3",
+      "verses": [],
+      "status": "ready",
+      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
     }
   ],
   "foundationPrayer": {
-    "version": "v1",
+    "version": "v2",
     "lines": [
       "Father, give me wisdom today.",
       "Teach me to listen before I speak.",
       "Make my words patient, truthful, and kind.",
       "Help me trust You and obey what I learn.",
+      "You are my shepherd; lead me today.",
+      "Create in me a clean heart, O God.",
+      "You are my refuge; I will not fear.",
+      "Bless the Lord, O my soul, and forget not His benefits.",
       "In Jesus' name, amen."
     ]
   },
+  "foundationPrayerHistory": [
+    {
+      "version": "v1",
+      "lines": [
+        "Father, give me wisdom today.",
+        "Teach me to listen before I speak.",
+        "Make my words patient, truthful, and kind.",
+        "Help me trust You and obey what I learn.",
+        "In Jesus' name, amen."
+      ]
+    }
+  ],
   "reviewScheduleDays": [
     0,
     1,

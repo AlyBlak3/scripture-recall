@@ -1,7 +1,9 @@
-/* Tests the verse scheduler in app.js — the one piece of real logic in the app.
+/* Tests the parts of app.js that lessons.json drives: the verse scheduler and
+ * the foundation-prayer card. Both read the catalog, and both were dead config
+ * once — present in the file, never read by the code.
  *
- *     node tools/test_schedule.js            # tests app.js
- *     node tools/test_schedule.js other.js   # tests a given copy of it
+ *     node tools/test_app.js            # tests app.js
+ *     node tools/test_app.js other.js   # tests a given copy of it
  *
  * app.js is browser code with no module system, so this loads the file itself
  * (minus its start-up block) behind stub globals and exercises the real
@@ -16,7 +18,7 @@ const target = process.argv[2] || path.join(__dirname, '..', 'app.js');
 const src = fs.readFileSync(target, 'utf8');
 const body = src.slice(0, src.indexOf('/* ============================== go ===')) +
   '\nreturn { recordVerse, state, reviewIntervals, prettyDate, today, addDays,' +
-  ' DEFAULT_INTERVALS, setCatalog: c => { catalog = c; } };';
+  ' DEFAULT_INTERVALS, foundationPrayerCard, setCatalog: c => { catalog = c; } };';
 
 const noop = () => {};
 const stub = {
@@ -101,6 +103,30 @@ check('no catalog at all falls back', app.reviewIntervals().join(','), app.DEFAU
 check('prettyDate today', app.prettyDate(T), 'today');
 check('prettyDate tomorrow', app.prettyDate(plus(1)), 'tomorrow');
 check('prettyDate later keeps a date', /\d/.test(app.prettyDate(plus(9))), 'true');
+
+// The foundation prayer is read from the catalog and rendered in the Prayer
+// tab. Earlier versions must stay reachable: the master plan requires that
+// wording a listener already learned is never silently replaced.
+app.setCatalog({
+  prayerVersion: 'v2',
+  foundationPrayer: { version: 'v2', lines: ['Line one.', 'Line two.', "In Jesus' name, amen."] },
+  foundationPrayerHistory: [{ version: 'v1', lines: ['Line one.', "In Jesus' name, amen."] }],
+});
+const card = app.foundationPrayerCard();
+check('prayer card shows the current version', /v2/.test(card), 'true');
+check('prayer card shows every line', (card.match(/<div>Line one\.<\/div>/g) || []).length, 2);
+check('prayer card keeps earlier wording', /Earlier wording: v1/.test(card), 'true');
+check('prayer card escapes its text', /&#39;/.test(card), 'true');
+
+app.setCatalog({ foundationPrayer: { version: 'v2', lines: ['Only line.'] } });
+check('no history section when there is none',
+  /Earlier wording/.test(app.foundationPrayerCard()), 'false');
+
+[null, {}, { foundationPrayer: {} }, { foundationPrayer: { lines: [] } },
+ { foundationPrayer: { lines: 'oops' } }].forEach((c, i) => {
+  app.setCatalog(c);
+  check('empty prayer card for bad catalog ' + (i + 1), app.foundationPrayerCard(), '');
+});
 
 console.log('\n' + (failures ? failures + ' checks FAILED.' : 'all checks passed.'));
 process.exit(failures ? 1 : 0);

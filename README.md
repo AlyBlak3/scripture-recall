@@ -113,7 +113,7 @@ a lesson you just rendered plays immediately on this Mac.
 gh release upload audio-v1 audio/SR_002_James_1_5.mp3
 ```
 
-All eight lessons of James are written, verified, and rendered.
+All sixteen lessons are written, verified, and rendered.
 
 Scripture is rendered slower than teaching, with a longer breath after it, which is most
 of what makes the difference between "reading" and "narrating."
@@ -175,19 +175,51 @@ never be written into a file that might get shared.
 > The git history was rewritten once to remove the lesson 001 MP3 that predated this
 > arrangement, so no audio has ever been committed on the current history.
 
+## The curriculum so far
+
+Two units of eight, in the order the master plan sets out:
+
+- **001-008 — James.** Listening, wisdom, doing the word, trials, the tongue, humility,
+  prayer, then a review lesson that drills all seven passages against real scenarios.
+- **009-016 — Psalms.** Psalm 1, Psalm 23 across two lessons, Psalm 51, Psalm 46,
+  Psalm 103, Psalm 19:14, then a review. James tells you what a faithful life does; the
+  Psalms give you words to say to God while you are trying to live it, so the Psalms unit
+  keeps the James verses in review rather than retiring them.
+
+The **foundation prayer** grows with the curriculum: version 1 is five lines, complete by
+lesson 004, and version 2 adds four more from the Psalms by lesson 014. Version 1 is kept
+in `lessons.json` under `foundationPrayerHistory` and shown in the Prayer tab, because the
+master plan requires that wording a listener already learned is never silently reworded.
+
 ## Tests
 
-The scheduler is the only real logic in the app, and it is the easiest thing to break
+Two checks, both worth running before a commit.
+
+```sh
+python3 tools/check_scripts.py        # add --fix to renumber
+```
+
+Trimming a lesson means deleting blocks, and deleting a recall question leaves a hole in
+wording the narrator reads aloud — "question four" followed by "question six." That
+shipped twice before this check existed. It also verifies required sections, pause-marker
+syntax, that every scene has its specific action, and that `lessons.json` and the script
+files agree.
+
+The second covers the logic the catalog drives, which is the easiest thing to break
 silently — a wrong interval shows up as a verse quietly never coming back.
 
 ```sh
-node tools/test_schedule.js
+node tools/test_app.js
 ```
 
 `app.js` is browser code with no module system, so the test loads the file itself behind
 stub globals and calls the real functions. Testing a copy of the logic would prove
 nothing. It also accepts a path, which is how a suspected regression gets confirmed:
 reintroduce the bug in a copy and check that the test actually fails on it.
+
+It covers the two things `lessons.json` drives — the review schedule and the foundation
+prayer — because both were once dead config: written in the file, never read by the code,
+so editing them did nothing.
 
 ## Scripture accuracy
 
@@ -198,12 +230,14 @@ python3 tools/verify_scripture.py
 ```
 
 That pulls the KJV from bible-api.com and asserts that every line beginning with `>`
-appears verbatim in the text — 177 quoted lines across the eight lessons, including the
-phrase-practice fragments, which is where a dropped comma would otherwise hide. It exits
-nonzero on a mismatch, so it can gate a commit. Run it before rendering audio.
+appears verbatim — 304 checks across the sixteen lessons, including the phrase-practice
+fragments, which is where a dropped comma would otherwise hide. It also checks the verse
+texts in `lessons.json`, where a typo matters more: that is the wording the app speaks
+during review and drills for months. It exits nonzero on a mismatch, so it can gate a
+commit. Run it before rendering audio.
 
-James was verified against bible-api.com's King James Version (public domain) on
-2026-10-19. KJV is used because it is public domain — safe to quote in a public repo and
+James was verified on 2026-10-19 and the Psalms on 2026-10-27, both against
+bible-api.com's King James Version, which is public domain. KJV is used because it is public domain — safe to quote in a public repo and
 in recordings with no permissions to clear. The World English Bible is a public-domain
 modern-English alternative if the old wording proves hard to memorize; `translation` is a
 per-lesson field, so lessons can differ.
@@ -236,6 +270,7 @@ audio/              rendered MP3s, for background and locked-screen listening
 tools/build_audio.py  renders a lesson script to MP3 with real silences, offline
 tools/verify_scripture.py  checks every quoted line in every script against the KJV
 tools/estimate_duration.py  predicts a lesson's runtime without rendering it
-tools/test_schedule.js  tests the verse scheduler against the real app.js
+tools/test_app.js   tests the catalog-driven logic against the real app.js
+tools/check_scripts.py  structural checks on the scripts and the lesson index
 Scripture_Recall_Audio_Bible_System.md    the master plan
 ```

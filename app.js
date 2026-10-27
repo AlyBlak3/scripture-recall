@@ -940,6 +940,33 @@ function renderVerses() {
 
 const PR_STATES = ['active', 'updated', 'answered', 'paused', 'closed'];
 
+/* The cumulative foundation prayer, from lessons.json. The master plan asks for
+   a versioned record so wording a listener already learned is never silently
+   replaced, so earlier versions are listed too rather than overwritten. */
+function foundationPrayerCard() {
+  const fp = catalog && catalog.foundationPrayer;
+  if (!fp || !Array.isArray(fp.lines) || !fp.lines.length) return '';
+
+  const lines = ls => '<div class="fp-lines">' +
+    ls.map(l => '<div>' + esc(l) + '</div>').join('') + '</div>';
+
+  let h = '<h2 class="section">Foundation prayer' +
+    (fp.version ? ' <span class="pill">' + esc(fp.version) + '</span>' : '') + '</h2>';
+  h += '<div class="card">' + lines(fp.lines) +
+    '<p class="small muted">Learned a line at a time across the lessons. These words are ' +
+    'scaffolding for starting a prayer, never a replacement for telling God what is actually ' +
+    'going on.</p>';
+
+  const history = (catalog.foundationPrayerHistory || [])
+    .filter(v => Array.isArray(v.lines) && v.lines.length);
+  if (history.length) {
+    h += history.map(v =>
+      '<details class="fp-old"><summary>Earlier wording: ' + esc(v.version || 'previous') +
+      '</summary>' + lines(v.lines) + '</details>').join('');
+  }
+  return h + '</div>';
+}
+
 function renderPrayer() {
   let h = '';
   h += '<h2 class="section">Living prayer register</h2>';
@@ -983,6 +1010,8 @@ function renderPrayer() {
   if (!state.prayer.length) {
     h += '<div class="empty">No requests recorded yet.</div>';
   }
+
+  h += foundationPrayerCard();
 
   h += '<div class="card"><h2 class="section" style="margin-top:0">Backup</h2>' +
     '<p class="small muted">This register lives only in this browser on this device. It is never ' +
