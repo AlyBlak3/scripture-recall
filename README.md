@@ -113,7 +113,7 @@ a lesson you just rendered plays immediately on this Mac.
 gh release upload audio-v1 audio/SR_002_James_1_5.mp3
 ```
 
-All sixteen lessons are written, verified, and rendered.
+All twenty-four lessons are written, verified, and rendered.
 
 Scripture is rendered slower than teaching, with a longer breath after it, which is most
 of what makes the difference between "reading" and "narrating."
@@ -185,9 +185,20 @@ Two units of eight, in the order the master plan sets out:
   Psalm 103, Psalm 19:14, then a review. James tells you what a faithful life does; the
   Psalms give you words to say to God while you are trying to live it, so the Psalms unit
   keeps the James verses in review rather than retiring them.
+- **017-024 — the Sermon on the Mount.** The Beatitudes across two lessons, salt and
+  light, the Lord's Prayer, treasure, anxiety, judging, then a review that closes on the
+  house built on rock. The Lord's Prayer is the centerpiece: §7 of the master plan lists
+  it first among the prayer foundations to rotate through, and the lesson teaches it as a
+  pattern to pray inside rather than only words to recite — it was given immediately
+  after a warning against vain repetition.
+
+Each unit keeps the earlier units in review, so by lesson 024 a verse from James is still
+coming back on schedule.
 
 The **foundation prayer** grows with the curriculum: version 1 is five lines, complete by
-lesson 004, and version 2 adds four more from the Psalms by lesson 014. Version 1 is kept
+lesson 004, and version 2 adds four more from the Psalms by lesson 014. It stops there —
+the Lord's Prayer in lesson 020 is not another version of it but the frame it sits inside,
+and it is memorized as Scripture, so the app schedules and drills it like any other verse. Version 1 is kept
 in `lessons.json` under `foundationPrayerHistory` and shown in the Prayer tab, because the
 master plan requires that wording a listener already learned is never silently reworded.
 
@@ -230,14 +241,14 @@ python3 tools/verify_scripture.py
 ```
 
 That pulls the KJV from bible-api.com and asserts that every line beginning with `>`
-appears verbatim — 304 checks across the sixteen lessons, including the phrase-practice
-fragments, which is where a dropped comma would otherwise hide. It also checks the verse
+appears verbatim — 456 checks across the twenty-four lessons, including the
+phrase-practice fragments, which is where a dropped comma would otherwise hide. It also checks the verse
 texts in `lessons.json`, where a typo matters more: that is the wording the app speaks
 during review and drills for months. It exits nonzero on a mismatch, so it can gate a
 commit. Run it before rendering audio.
 
-James was verified on 2026-10-19 and the Psalms on 2026-10-27, both against
-bible-api.com's King James Version, which is public domain. KJV is used because it is public domain — safe to quote in a public repo and
+James was verified on 2026-10-19, the Psalms on 2026-10-27, and Matthew 5-7 on
+2026-10-29, all against bible-api.com's King James Version, which is public domain. KJV is used because it is public domain — safe to quote in a public repo and
 in recordings with no permissions to clear. The World English Bible is a public-domain
 modern-English alternative if the old wording proves hard to memorize; `translation` is a
 per-lesson field, so lessons can differ.

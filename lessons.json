@@ -295,6 +295,152 @@
       "verses": [],
       "status": "ready",
       "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+    },
+    {
+      "id": "SR_017",
+      "number": 17,
+      "title": "The Beatitudes, Part One",
+      "passage": "Matthew 5:3-6",
+      "translation": "KJV",
+      "theme": "Who the kingdom is for",
+      "script": "scripts/SR_017_Matthew_5_3_6_script.md",
+      "audio": "SR_017_Matthew_5_3_6.mp3",
+      "verses": [
+        {
+          "ref": "Matthew 5:3-6",
+          "text": "Blessed are the poor in spirit: for theirs is the kingdom of heaven. Blessed are they that mourn: for they shall be comforted. Blessed are the meek: for they shall inherit the earth. Blessed are they which do hunger and thirst after righteousness: for they shall be filled.",
+          "translation": "KJV"
+        }
+      ],
+      "status": "ready",
+      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+    },
+    {
+      "id": "SR_018",
+      "number": 18,
+      "title": "The Beatitudes, Part Two",
+      "passage": "Matthew 5:7-10",
+      "translation": "KJV",
+      "theme": "Mercy, an undivided heart, peacemaking, and the cost",
+      "script": "scripts/SR_018_Matthew_5_7_10_script.md",
+      "audio": "SR_018_Matthew_5_7_10.mp3",
+      "verses": [
+        {
+          "ref": "Matthew 5:7-10",
+          "text": "Blessed are the merciful: for they shall obtain mercy. Blessed are the pure in heart: for they shall see God. Blessed are the peacemakers: for they shall be called the children of God. Blessed are they which are persecuted for righteousness sake: for theirs is the kingdom of heaven.",
+          "translation": "KJV"
+        }
+      ],
+      "status": "ready",
+      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+    },
+    {
+      "id": "SR_019",
+      "number": 19,
+      "title": "Salt and Light",
+      "passage": "Matthew 5:14-16",
+      "translation": "KJV",
+      "theme": "Visible faith without performance",
+      "script": "scripts/SR_019_Matthew_5_14_16_script.md",
+      "audio": "SR_019_Matthew_5_14_16.mp3",
+      "verses": [
+        {
+          "ref": "Matthew 5:14-16",
+          "text": "Ye are the light of the world. A city that is set on an hill cannot be hid. Neither do men light a candle, and put it under a bushel, but on a candlestick; and it giveth light unto all that are in the house. Let your light so shine before men, that they may see your good works, and glorify your Father which is in heaven.",
+          "translation": "KJV"
+        }
+      ],
+      "status": "ready",
+      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+    },
+    {
+      "id": "SR_020",
+      "number": 20,
+      "title": "The Lord's Prayer",
+      "passage": "Matthew 6:9-13",
+      "translation": "KJV",
+      "theme": "The shape every prayer sits inside",
+      "script": "scripts/SR_020_Matthew_6_9_13_script.md",
+      "audio": "SR_020_Matthew_6_9_13.mp3",
+      "verses": [
+        {
+          "ref": "Matthew 6:9-13",
+          "text": "Our Father which art in heaven, Hallowed be thy name. Thy kingdom come. Thy will be done in earth, as it is in heaven. Give us this day our daily bread. And forgive us our debts, as we forgive our debtors. And lead us not into temptation, but deliver us from evil: For thine is the kingdom, and the power, and the glory, for ever. Amen.",
+          "translation": "KJV"
+        }
+      ],
+      "status": "ready",
+      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+    },
+    {
+      "id": "SR_021",
+      "number": 21,
+      "title": "Treasure",
+      "passage": "Matthew 6:19-21",
+      "translation": "KJV",
+      "theme": "Money, attention, and which way the heart follows",
+      "script": "scripts/SR_021_Matthew_6_19_21_script.md",
+      "audio": "SR_021_Matthew_6_19_21.mp3",
+      "verses": [
+        {
+          "ref": "Matthew 6:19-21",
+          "text": "Lay not up for yourselves treasures upon earth, where moth and rust doth corrupt, and where thieves break through and steal: But lay up for yourselves treasures in heaven, where neither moth nor rust doth corrupt, and where thieves do not break through nor steal: For where your treasure is, there will your heart be also.",
+          "translation": "KJV"
+        }
+      ],
+      "status": "ready",
+      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+    },
+    {
+      "id": "SR_022",
+      "number": 22,
+      "title": "Take No Thought",
+      "passage": "Matthew 6:33-34",
+      "translation": "KJV",
+      "theme": "Anxiety, and what to do with tomorrow",
+      "script": "scripts/SR_022_Matthew_6_33_34_script.md",
+      "audio": "SR_022_Matthew_6_33_34.mp3",
+      "verses": [
+        {
+          "ref": "Matthew 6:33-34",
+          "text": "But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you. Take therefore no thought for the morrow: for the morrow shall take thought for the things of itself. Sufficient unto the day is the evil thereof.",
+          "translation": "KJV"
+        }
+      ],
+      "status": "ready",
+      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+    },
+    {
+      "id": "SR_023",
+      "number": 23,
+      "title": "Judge Not",
+      "passage": "Matthew 7:1-2",
+      "translation": "KJV",
+      "theme": "The measure you use, and the beam in your own eye",
+      "script": "scripts/SR_023_Matthew_7_1_2_script.md",
+      "audio": "SR_023_Matthew_7_1_2.mp3",
+      "verses": [
+        {
+          "ref": "Matthew 7:1-2",
+          "text": "Judge not, that ye be not judged. For with what judgment ye judge, ye shall be judged: and with what measure ye mete, it shall be measured to you again.",
+          "translation": "KJV"
+        }
+      ],
+      "status": "ready",
+      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+    },
+    {
+      "id": "SR_024",
+      "number": 24,
+      "title": "Review of the Sermon on the Mount",
+      "passage": "Matthew 5-7 (review)",
+      "translation": "KJV",
+      "theme": "Reference recall and real-life scenarios",
+      "script": "scripts/SR_024_Sermon_review_script.md",
+      "audio": "SR_024_Sermon_review.mp3",
+      "verses": [],
+      "status": "ready",
+      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
     }
   ],
   "foundationPrayer": {

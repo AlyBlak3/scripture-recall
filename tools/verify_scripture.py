@@ -26,6 +26,7 @@ import urllib.request
 BOOKS = {
     'james': [1, 2, 3, 4, 5],
     'psalms': [1, 19, 23, 46, 51, 103, 139],
+    'matthew': [5, 6, 7],
 }
 CACHE = {}
 

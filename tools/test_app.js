@@ -18,11 +18,21 @@ const target = process.argv[2] || path.join(__dirname, '..', 'app.js');
 const src = fs.readFileSync(target, 'utf8');
 const body = src.slice(0, src.indexOf('/* ============================== go ===')) +
   '\nreturn { recordVerse, state, reviewIntervals, prettyDate, today, addDays,' +
-  ' DEFAULT_INTERVALS, foundationPrayerCard, setCatalog: c => { catalog = c; } };';
+  ' DEFAULT_INTERVALS, foundationPrayerCard, renderHome,' +
+  ' setCatalog: c => { catalog = c; } };';
 
 const noop = () => {};
+// Elements are remembered by id so a render's output can be read back.
+const els = {};
+const makeEl = () => ({
+  innerHTML: '', textContent: '', value: '', checked: false,
+  classList: { toggle: noop, add: noop, remove: noop, contains: () => false },
+  querySelectorAll: () => [], querySelector: () => null,
+  addEventListener: noop, removeAttribute: noop, setAttribute: noop,
+  focus: noop, click: noop, appendChild: noop,
+});
 const stub = {
-  document: { getElementById: () => ({ innerHTML: '', textContent: '', classList: { toggle: noop, add: noop, remove: noop }, querySelectorAll: () => [], querySelector: () => null }), addEventListener: noop, body: { classList: { toggle: noop } } },
+  document: { getElementById: id => (els[id] = els[id] || makeEl()), addEventListener: noop, body: { classList: { toggle: noop } }, createElement: makeEl },
   window: { addEventListener: noop, matchMedia: () => ({ matches: false }) },
   localStorage: { getItem: () => null, setItem: noop, removeItem: noop },
   speechSynthesis: { getVoices: () => [], addEventListener: noop, cancel: noop },
@@ -127,6 +137,26 @@ check('no history section when there is none',
   app.setCatalog(c);
   check('empty prayer card for bad catalog ' + (i + 1), app.foundationPrayerCard(), '');
 });
+
+// The real catalog must actually render. A malformed lessons.json would not
+// fail any of the checks above but would leave the app blank, which is the one
+// failure mode that cannot be seen from the command line.
+const catalogFile = JSON.parse(fs.readFileSync(
+  path.join(path.dirname(target), 'lessons.json'), 'utf8'));
+app.setCatalog(catalogFile);
+app.renderHome();
+const home = els.view.innerHTML;
+check('home view renders something', home.length > 500, 'true');
+// Titles are HTML-escaped on the way out, so compare against the escaped form.
+// "The Lord's Prayer" renders as "The Lord&#39;s Prayer" — checking for the raw
+// apostrophe would report a missing lesson that is in fact correctly escaped.
+const escaped = s => String(s).replace(/[&<>"']/g,
+  c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const listed = catalogFile.lessons.filter(l => home.includes(escaped(l.title))).length;
+check('every lesson title is on the home view', listed, catalogFile.lessons.length);
+check('an apostrophe in a title is escaped', home.includes('Lord&#39;s Prayer'), 'true');
+check('passages render too', home.includes(catalogFile.lessons[0].passage), 'true');
+check('home view escapes titles', !/<script/i.test(home), 'true');
 
 console.log('\n' + (failures ? failures + ' checks FAILED.' : 'all checks passed.'));
 process.exit(failures ? 1 : 0);
