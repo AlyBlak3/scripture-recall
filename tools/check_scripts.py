@@ -15,6 +15,7 @@ import glob
 import json
 import os
 import re
+import subprocess
 import sys
 
 WORDS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine',
@@ -85,6 +86,19 @@ def main():
 
         if changed:
             open(path, 'w').write(text)
+
+    # Audio must never be committed. The whole hosting arrangement depends on
+    # it: ~13 MB per lesson would be a gigabyte of permanent history and would
+    # outgrow what Pages is meant to serve. .gitignore covers the normal case,
+    # but `git add -f` and an edited ignore rule both get past it, and the
+    # damage needs a history rewrite to undo.
+    try:
+        tracked = subprocess.run(['git', 'ls-files', '*.mp3', '*.wav', '*.m4a'],
+                                 capture_output=True, text=True, timeout=30)
+        for name in tracked.stdout.split():
+            problems.append('%s is committed; audio belongs in a release, not git' % name)
+    except Exception:
+        pass        # Not a git checkout, or no git available: not a failure.
 
     # The index and the files on disk must agree.
     catalog = json.load(open('lessons.json'))

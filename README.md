@@ -204,7 +204,32 @@ master plan requires that wording a listener already learned is never silently r
 
 ## Tests
 
-Two checks, both worth running before a commit.
+Four checks, all worth running before a commit, cheapest-first so a structural mistake
+fails in seconds rather than after the Scripture fetch:
+
+```sh
+python3 tools/check_scripts.py        # structure, numbering, index agreement
+node tools/test_app.js                # the logic lessons.json drives
+python3 tools/estimate_duration.py    # nothing over 20 minutes
+python3 tools/verify_scripture.py     # every quoted line against the KJV
+```
+
+Each of these exists because it caught something real: dead config the app never read,
+recall questions renumbered into gaps the narrator reads aloud, a CSS variable that does
+not exist, a scheduler that skipped its own first interval, and lessons that had drifted
+to 24 minutes.
+
+They are not wired to CI yet. Adding a GitHub Actions workflow needs the `workflow` OAuth
+scope, which the CLI does not have here; the file can be added through GitHub's web
+editor instead, which does not.
+
+The KJV text is cached on disk at `tools/.kjv-cache.json` and restored by CI between
+runs. The text is fixed and public domain, so the cache never goes stale — it exists so a
+run does not depend on bible-api.com being reachable. Warm runs take about a twentieth of
+a second instead of six, and a network blip retries rather than being reported as bad
+wording.
+
+Two of the checks in detail.
 
 ```sh
 python3 tools/check_scripts.py        # add --fix to renumber
@@ -213,8 +238,9 @@ python3 tools/check_scripts.py        # add --fix to renumber
 Trimming a lesson means deleting blocks, and deleting a recall question leaves a hole in
 wording the narrator reads aloud — "question four" followed by "question six." That
 shipped twice before this check existed. It also verifies required sections, pause-marker
-syntax, that every scene has its specific action, and that `lessons.json` and the script
-files agree.
+syntax, that every scene has its specific action, that `lessons.json` and the script files
+agree, and that no audio has been committed — the hosting arrangement depends on that, and
+`.gitignore` alone does not survive `git add -f` or an edited ignore rule.
 
 The second covers the logic the catalog drives, which is the easiest thing to break
 silently — a wrong interval shows up as a verse quietly never coming back.

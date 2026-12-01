@@ -9,6 +9,11 @@ that every line starting with ">" in every script appears verbatim in the text.
     python3 tools/verify_scripture.py                 # all scripts
     python3 tools/verify_scripture.py scripts/SR_002_James_1_5_script.md
 
+The fetched chapters are cached on disk (see CACHE_FILE). The KJV text is fixed
+and public domain, so the cache never goes stale; it exists so a run does not
+depend on a third-party service being reachable, and so CI can restore it
+between runs. Delete the file to force a re-fetch.
+
 A quoted line may be a fragment (phrase practice) or span several verses, so the
 test is substring containment against the whole chapter, not verse equality.
 Exit status is nonzero if anything fails, so this can gate a commit.
@@ -19,6 +24,8 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 
 # Chapters the lessons quote from. Psalms is listed chapter by chapter rather
@@ -29,6 +36,9 @@ BOOKS = {
     'matthew': [5, 6, 7],
 }
 CACHE = {}
+CACHE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                          '.kjv-cache.json')
+ATTEMPTS = 4
 
 
 def normalize(s):
@@ -39,13 +49,44 @@ def normalize(s):
     return ' '.join(s.split())
 
 
+def load_cache():
+    try:
+        with open(CACHE_FILE) as f:
+            for key, text in json.load(f).items():
+                book, _, chapter = key.rpartition('+')
+                CACHE[(book, int(chapter))] = text
+    except Exception:
+        pass        # A missing or unreadable cache just means fetching again.
+
+
+def save_cache():
+    try:
+        with open(CACHE_FILE, 'w') as f:
+            json.dump({'%s+%d' % k: v for k, v in CACHE.items()}, f,
+                      indent=0, sort_keys=True)
+    except Exception as e:
+        print('note: could not write the cache (%s); this is not a failure.' % e)
+
+
+def fetch(url):
+    """GET with retries, so one network blip is not reported as bad wording."""
+    last = None
+    for attempt in range(1, ATTEMPTS + 1):
+        try:
+            with urllib.request.urlopen(url, timeout=30) as r:
+                return json.load(r)
+        except Exception as e:
+            last = e
+            if attempt < ATTEMPTS:
+                time.sleep(2 ** attempt)
+    raise RuntimeError('%s failed after %d attempts: %s' % (url, ATTEMPTS, last))
+
+
 def chapter_text(book, chapter):
     key = (book, chapter)
     if key in CACHE:
         return CACHE[key]
-    url = 'https://bible-api.com/%s+%d?translation=kjv' % (book, chapter)
-    with urllib.request.urlopen(url, timeout=30) as r:
-        data = json.load(r)
+    data = fetch('https://bible-api.com/%s+%d?translation=kjv' % (book, chapter))
     text = normalize(' '.join(v['text'] for v in data['verses']))
     CACHE[key] = text
     return text
@@ -92,11 +133,15 @@ def main():
     if not paths:
         sys.exit('No scripts found. Run this from the repository root.')
 
-    print('Fetching KJV text from bible-api.com (public domain)...')
+    load_cache()
+    cached = len(CACHE)
+    print('Loading KJV text (%d chapters cached, public domain)...' % cached)
     try:
         text = corpus()
     except Exception as e:
         sys.exit('Could not reach bible-api.com: %s' % e)
+    if len(CACHE) > cached:
+        save_cache()
 
     total = bad = 0
     for path in paths:

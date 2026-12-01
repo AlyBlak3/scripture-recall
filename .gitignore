@@ -9,3 +9,7 @@ audio/*.mp3
 .env
 .env.*
 !.env.example
+
+# Cached KJV text for tools/verify_scripture.py — a build artifact, and CI
+# restores it from its own cache.
+tools/.kjv-cache.json
