@@ -20,8 +20,12 @@ import importlib.util
 import os
 import sys
 
-CALIBRATION = 1.067
-TARGET_MIN = 20.0
+# Measured, not guessed. Each voice interprets the nominal words-per-minute
+# differently: Reed ran 3.8%-6.7% slower than nominal, Evan (Enhanced) runs
+# faster, so the factor is per-voice and re-measured whenever the voice changes.
+CALIBRATION = 0.883        # Evan (Enhanced)
+TARGET_MAX = 20.0
+TARGET_MIN = 15.0          # the master plan asks for roughly 15-20 minutes
 
 _spec = importlib.util.spec_from_file_location(
     'build_audio', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_audio.py'))
@@ -48,18 +52,24 @@ def main():
         sys.exit('No scripts found. Run this from the repository root.')
 
     print('%-34s %7s %7s %7s %8s' % ('SCRIPT', 'WORDS', 'VERSE', 'SILENCE', 'EST'))
-    over = 0
+    out = 0
     for p in paths:
         e = estimate(p)
         flag = ''
-        if e['minutes'] > TARGET_MIN:
-            flag = '  over by %.1f' % (e['minutes'] - TARGET_MIN)
-            over += 1
+        if e['minutes'] > TARGET_MAX:
+            flag = '  over by %.1f' % (e['minutes'] - TARGET_MAX)
+            out += 1
+        elif e['minutes'] < TARGET_MIN:
+            # Too short is a real miss too: a lesson that has lost its teaching
+            # or its silences is no longer the thing the plan describes.
+            flag = '  under by %.1f' % (TARGET_MIN - e['minutes'])
+            out += 1
         print('%-34s %7d %7d %6ds %7.1fm%s' % (
             os.path.basename(p), e['speech'], e['scripture'], e['silence'],
             e['minutes'], flag))
-    print('\nTarget is under %.0f minutes. %d of %d over.' % (TARGET_MIN, over, len(paths)))
-    return 1 if over else 0
+    print('\nTarget is %.0f-%.0f minutes. %d of %d outside it.'
+          % (TARGET_MIN, TARGET_MAX, out, len(paths)))
+    return 1 if out else 0
 
 
 if __name__ == '__main__':

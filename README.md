@@ -118,6 +118,26 @@ All twenty-four lessons are written, verified, and rendered.
 Scripture is rendered slower than teaching, with a longer breath after it, which is most
 of what makes the difference between "reading" and "narrating."
 
+Two environment variables exist for when the voice changes, because a different voice
+changes more than the file size:
+
+```sh
+SR_RATE_SCALE=0.65 python3 tools/build_audio.py scripts/SR_001_James_1_19_script.md
+SR_BITRATE=48k     python3 tools/build_audio.py scripts/SR_001_James_1_19_script.md
+```
+
+`SR_RATE_SCALE` exists because voices interpret the nominal words-per-minute very
+differently — Evan reads the same script about 27% faster than Reed at the same setting,
+which changes a lesson's character and not just its length. Enhanced voices also largely
+ignore the rate parameter: scaling to 0.65 only recovered about half the difference.
+
+Output is 64 kbps mono at 22.05 kHz and loudness-normalised to `I=-16, TP=-1.5`, the
+spoken-word standard. The normalisation is not cosmetic. Evan peaks about 4 dB hotter
+than Reed and left a quarter of a decibel of headroom, with 213 samples sitting at full
+scale — not flat-clipping, but close enough that MP3 decoding can push inter-sample peaks
+past zero and distort on a phone speaker. It also keeps every lesson at the same
+loudness, so nobody is adjusting the volume between them.
+
 ### Keeping a lesson inside its target length
 
 The master plan asks for 15-20 minutes. Rendering takes minutes per lesson, which is far
@@ -166,11 +186,18 @@ better in a car.
 The prayer list is deliberately **not** baked into the MP3 — it changes, and it should
 never be written into a file that might get shared.
 
-> **Where the audio lives.** MP3s are about 10 MB each, so they are deliberately *not*
-> committed — `audio/*.mp3` is in `.gitignore`. They are uploaded to the `audio-v1`
-> GitHub release and served from there. That keeps the repository small however many
-> lessons exist, and leaves Pages serving only the app. `audioBase` in `lessons.json`
-> points at the release; change it and every lesson follows.
+>  **Where the audio lives.** MP3s are about 8 MB each and deliberately *not* committed
+> here — `audio/*.mp3` is in `.gitignore`, and `check_scripts.py` fails if one is ever
+> tracked. `audioBase` in `lessons.json` points at where they are served; change it and
+> every lesson follows.
+>
+> They are **not** served from a GitHub release. Release assets are sent with
+> `Content-Disposition: attachment`, `Content-Type: application/octet-stream` and
+> `X-Content-Type-Options: nosniff`, and no CORS header. Desktop browsers are lenient
+> enough to play that anyway; mobile Safari is not, and treats it as a download — so the
+> app worked on a laptop and silently fell back to live speech on a phone, which is the
+> one place the recording actually matters. Releases cannot serve in-browser audio, and
+> the missing CORS header rules out a fetch-and-blob workaround too.
 >
 > The git history was rewritten once to remove the lesson 001 MP3 that predated this
 > arrangement, so no audio has ever been committed on the current history.

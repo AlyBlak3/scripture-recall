@@ -23,8 +23,20 @@ import sys
 import tempfile
 
 # Rate in words per minute. Scripture is read more slowly than teaching.
-RATE_SPEECH = 168
-RATE_SCRIPTURE = 142
+#
+# These are nominal: each voice interprets the rate differently. Reed and Evan
+# differ by about 27% at the same setting, which changes a lesson's character,
+# not just its length — this is a memorization program meant to be followed in
+# a car, so the deliberate pace is the point. The numbers below are tuned for
+# the Enhanced voices; SR_RATE_SCALE lets a render be measured without editing
+# the file.
+# 64 kbps mono at 22.05 kHz is transparent for narration — there is no music
+# here — and a third smaller than 96k, which matters most on a phone over
+# cellular, where the file is streamed before the first word plays.
+BITRATE = os.environ.get('SR_BITRATE', '64k')
+RATE_SCALE = float(os.environ.get('SR_RATE_SCALE', '1.0'))
+RATE_SPEECH = int(168 * RATE_SCALE)
+RATE_SCRIPTURE = int(142 * RATE_SCALE)
 GAP_MS = 350          # breath between segments
 SCRIPTURE_GAP_MS = 700
 
@@ -199,8 +211,15 @@ def main():
             for p in parts:
                 f.write("file '%s'\n" % p.replace("'", "'\\''"))
 
+        # Loudness-normalise to the spoken-word standard. Two reasons: voices
+        # differ a lot in output level (Evan peaks ~4 dB hotter than Reed, with
+        # only a fraction of a dB of headroom, and MP3 decoding can push
+        # inter-sample peaks past full scale and distort on a phone speaker),
+        # and it keeps every lesson at the same loudness so the listener is not
+        # reaching for the volume between them. TP=-1.5 leaves real headroom.
         run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0',
-             '-i', listfile, '-codec:a', 'libmp3lame', '-b:a', '96k',
+             '-i', listfile, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11',
+             '-codec:a', 'libmp3lame', '-b:a', BITRATE,
              '-ar', '22050', '-ac', '1', out])
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

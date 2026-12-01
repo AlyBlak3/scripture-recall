@@ -20,7 +20,33 @@ Today we are learning one verse: James, chapter one, verse nineteen.
 
 Before we start, a word about how to use this. You never need to look at your screen. If you are driving, keep your eyes on the road and your hands on the wheel. When I ask you a question, there will be real silence afterward so you can answer out loud, or just answer in your mind. Nothing in this lesson asks you to read, type, or close your eyes.
 
-This is lesson one, so there is nothing to review yet. Let's begin with where this verse actually lives.
+This is lesson one, so there is nothing to review yet. Before we start, two minutes on what this program is and how it works — because knowing the shape of it makes the rest easier to follow.
+
+## HOW THIS PROGRAM WORKS
+
+Four things, in this order. Learn the Word. Remember where it lives. Apply it in real life. Pray consistently.
+
+That order matters. Plenty of people can quote a verse and cannot tell you where it is, which means they cannot find it again or check the context. Plenty more can do both and have never done anything about it. So every lesson here works the wording, works the address, and then pushes you to one specific thing you will actually do today.
+
+Here is the shape of a lesson, and it is the same every time. We review the verses that are due. We put the passage in its context, so you know what comes before and after and are not handed a slogan. You hear the exact wording. Then phrase practice, where I say a piece and you say it back, out loud or silently, until the whole verse is there. Then real-life scenes. Then recall questions with real silence before the answers. Then prayer, and the prayer list. Then one last pass at the verse.
+
+Now the part that does the actual work: spaced repetition. When you finish a lesson, its verse gets scheduled to come back — later in the same session, the next day, three days after that, then a week, two weeks, a month, two months. Each time you recall it successfully it moves further out. When you answer "needs work," it moves back a step and returns sooner.
+
+That schedule is not arbitrary, and it is not about discipline. Memory fades on a curve, and the way to defeat the curve is to retrieve something just as you are about to lose it. Which is why the silences in this program are real silence, and why I do not say the answer immediately. Listening to a verse again feels productive and does very little. Dragging it out of your own memory, with effort, is what moves it from something you have heard to something you have.
+
+So when a verse comes due, answer honestly. Marking "needs work" is not failure — it is how the program knows to bring it back sooner. Pretending you knew it only cheats you later.
+
+A word about the prayer list, because it runs through every lesson. You can add a person or a need, in your own words, and from then on it is carried into the closing prayer of every lesson you do. Nothing is ever closed, resolved, or reworded automatically. Nobody decides for you that someone recovered or that a situation worked itself out. Only you change a request, and it stays active until you do.
+
+And it stays on your device. The prayer list is never uploaded, never sent to a voice service, and never recorded into any audio file. If you are listening to this as a recording, the list is read from your own device during the lesson, not baked into the file. That is deliberate. The people you pray for did not consent to being on someone's server.
+
+Two last things. The translation is the King James Version, because it is public domain, which means it can be quoted and recorded freely with no permissions to clear. Where the old wording is genuinely confusing, I will tell you what a word means rather than leave you guessing.
+
+And the pace is one verse, or one short passage, at a time. This is not a reading plan and you are not behind. If a lesson's one specific action is the only thing you take from it, the lesson worked.
+
+[PAUSE: 3s]
+
+Now, where this verse actually lives.
 
 ## BIBLE CONTEXT
 

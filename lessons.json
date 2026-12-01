@@ -1,8 +1,8 @@
 {
   "program": "Scripture Recall",
   "prayerVersion": "v2",
-  "audioBase": "https://github.com/AlyBlak3/scripture-recall/releases/download/audio-v1/",
-  "audioNote": "MP3s are ~10 MB each, so they are published as GitHub release assets instead of committed to the repo. The app falls back to a local audio/ folder when a file is not on the release yet.",
+  "audioBase": "https://alyblak3.github.io/scripture-recall-audio/",
+  "audioNote": "Audio is served from GitHub Pages at the scripture-recall-audio repository, not from a release: release assets are sent as Content-Disposition: attachment with Content-Type application/octet-stream, which desktop browsers will play but mobile Safari treats as a download. Pages serves .mp3 as audio/mp3 inline, with range requests, from the same origin as this app. The app falls back to a local audio/ folder, then to live speech.",
   "lessons": [
     {
       "id": "SR_001",
@@ -21,7 +21,7 @@
         }
       ],
       "status": "ready",
-      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+      "audioVoice": "Evan (Enhanced) — macOS say, rendered offline"
     },
     {
       "id": "SR_002",
@@ -40,7 +40,7 @@
         }
       ],
       "status": "ready",
-      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+      "audioVoice": "Evan (Enhanced) — macOS say, rendered offline"
     },
     {
       "id": "SR_003",
@@ -59,7 +59,7 @@
         }
       ],
       "status": "ready",
-      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+      "audioVoice": "Evan (Enhanced) — macOS say, rendered offline"
     },
     {
       "id": "SR_004",
@@ -78,7 +78,7 @@
         }
       ],
       "status": "ready",
-      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+      "audioVoice": "Evan (Enhanced) — macOS say, rendered offline"
     },
     {
       "id": "SR_005",
@@ -97,7 +97,7 @@
         }
       ],
       "status": "ready",
-      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+      "audioVoice": "Evan (Enhanced) — macOS say, rendered offline"
     },
     {
       "id": "SR_006",
@@ -116,7 +116,7 @@
         }
       ],
       "status": "ready",
-      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+      "audioVoice": "Evan (Enhanced) — macOS say, rendered offline"
     },
     {
       "id": "SR_007",
@@ -135,7 +135,7 @@
         }
       ],
       "status": "ready",
-      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+      "audioVoice": "Evan (Enhanced) — macOS say, rendered offline"
     },
     {
       "id": "SR_008",
@@ -148,7 +148,7 @@
       "audio": "SR_008_James_review.mp3",
       "verses": [],
       "status": "ready",
-      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+      "audioVoice": "Evan (Enhanced) — macOS say, rendered offline"
     },
     {
       "id": "SR_009",
@@ -167,7 +167,7 @@
         }
       ],
       "status": "ready",
-      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+      "audioVoice": "Evan (Enhanced) — macOS say, rendered offline"
     },
     {
       "id": "SR_010",
@@ -186,7 +186,7 @@
         }
       ],
       "status": "ready",
-      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+      "audioVoice": "Evan (Enhanced) — macOS say, rendered offline"
     },
     {
       "id": "SR_011",
@@ -205,7 +205,7 @@
         }
       ],
       "status": "ready",
-      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+      "audioVoice": "Evan (Enhanced) — macOS say, rendered offline"
     },
     {
       "id": "SR_012",
@@ -224,7 +224,7 @@
         }
       ],
       "status": "ready",
-      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+      "audioVoice": "Evan (Enhanced) — macOS say, rendered offline"
     },
     {
       "id": "SR_013",
@@ -243,7 +243,7 @@
         }
       ],
       "status": "ready",
-      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+      "audioVoice": "Evan (Enhanced) — macOS say, rendered offline"
     },
     {
       "id": "SR_014",
@@ -262,7 +262,7 @@
         }
       ],
       "status": "ready",
-      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+      "audioVoice": "Evan (Enhanced) — macOS say, rendered offline"
     },
     {
       "id": "SR_015",
@@ -281,7 +281,7 @@
         }
       ],
       "status": "ready",
-      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+      "audioVoice": "Evan (Enhanced) — macOS say, rendered offline"
     },
     {
       "id": "SR_016",
@@ -294,7 +294,7 @@
       "audio": "SR_016_Psalms_review.mp3",
       "verses": [],
       "status": "ready",
-      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+      "audioVoice": "Evan (Enhanced) — macOS say, rendered offline"
     },
     {
       "id": "SR_017",
@@ -313,7 +313,7 @@
         }
       ],
       "status": "ready",
-      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+      "audioVoice": "Evan (Enhanced) — macOS say, rendered offline"
     },
     {
       "id": "SR_018",
@@ -332,7 +332,7 @@
         }
       ],
       "status": "ready",
-      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+      "audioVoice": "Evan (Enhanced) — macOS say, rendered offline"
     },
     {
       "id": "SR_019",
@@ -351,7 +351,7 @@
         }
       ],
       "status": "ready",
-      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+      "audioVoice": "Evan (Enhanced) — macOS say, rendered offline"
     },
     {
       "id": "SR_020",
@@ -370,7 +370,7 @@
         }
       ],
       "status": "ready",
-      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+      "audioVoice": "Evan (Enhanced) — macOS say, rendered offline"
     },
     {
       "id": "SR_021",
@@ -389,7 +389,7 @@
         }
       ],
       "status": "ready",
-      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+      "audioVoice": "Evan (Enhanced) — macOS say, rendered offline"
     },
     {
       "id": "SR_022",
@@ -408,7 +408,7 @@
         }
       ],
       "status": "ready",
-      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+      "audioVoice": "Evan (Enhanced) — macOS say, rendered offline"
     },
     {
       "id": "SR_023",
@@ -427,7 +427,7 @@
         }
       ],
       "status": "ready",
-      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+      "audioVoice": "Evan (Enhanced) — macOS say, rendered offline"
     },
     {
       "id": "SR_024",
@@ -440,7 +440,7 @@
       "audio": "SR_024_Sermon_review.mp3",
       "verses": [],
       "status": "ready",
-      "audioVoice": "Reed (English (US)) — macOS say, rendered offline"
+      "audioVoice": "Evan (Enhanced) — macOS say, rendered offline"
     }
   ],
   "foundationPrayer": {
