@@ -4,3 +4,8 @@
 # Rendered audio: ~10 MB per lesson. Published as GitHub release assets
 # instead, so the repo stays small enough for Pages. See tools/build_audio.py.
 audio/*.mp3
+
+# Secrets: never commit
+.env
+.env.*
+!.env.example
