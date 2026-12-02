@@ -104,14 +104,16 @@ python3 tools/build_audio.py scripts/SR_001_James_1_19_script.md
 python3 tools/build_audio.py scripts/SR_001_James_1_19_script.md --voice "Tom (Enhanced)"
 ```
 
-Then publish the file and point the lesson at it. The `"audio"` field is a bare file
-name, not a path: the app looks for it on the release named by `audioBase` in
-`lessons.json`, and falls back to a local `audio/` folder when it is not uploaded yet, so
-a lesson you just rendered plays immediately on this Mac.
+Then publish. The `"audio"` field is a bare file name, not a path: the app resolves it
+against `audioBase` in `lessons.json`, and falls back to a local `audio/` folder when a
+file is not published yet, so a lesson you just rendered plays immediately on this Mac.
 
 ```sh
-gh release upload audio-v1 audio/SR_002_James_1_5.mp3
+tools/publish_audio.sh
 ```
+
+That copies every MP3 into the audio repository and force-pushes it as a single commit —
+see the comments in the script for why the history is replaced rather than appended.
 
 All twenty-four lessons are written, verified, and rendered.
 
